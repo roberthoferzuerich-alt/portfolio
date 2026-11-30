@@ -483,26 +483,38 @@
 
       <!-- Horizontal Swipeable 44px Filter Pills -->
       <div id="filterContainer" role="tablist" aria-label="Projektkategorien" class="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 py-0.5 shrink-0">
-        <button type="button" role="tab" aria-selected="true" onclick="setFilter('all')" data-filter="all" class="filter-btn touch-target surface-pill-active px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">Alle (17)</button>
-        <button type="button" role="tab" aria-selected="false" onclick="setFilter('flutter')" data-filter="flutter" class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">Flutter 💙 (8)</button>
-        <button type="button" role="tab" aria-selected="false" onclick="setFilter('php')" data-filter="php" class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">PHP/Laravel 🐘 (6)</button>
-        <button type="button" role="tab" aria-selected="false" onclick="setFilter('other')" data-filter="other" class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">Tools ⚙️ (3)</button>
+        <button type="button" role="tab" aria-selected="true" onclick="setFilter('all')" data-filter="all" class="filter-btn touch-target surface-pill-active px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">Alle (<span data-count="all">17</span>)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setFilter('flutter')" data-filter="flutter" class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">Flutter 💙 (<span data-count="flutter">8</span>)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setFilter('php')" data-filter="php" class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">PHP/Laravel 🐘 (<span data-count="php">6</span>)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setFilter('other')" data-filter="other" class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">Tools ⚙️ (<span data-count="other">3</span>)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setFilter('trash')" data-filter="trash" class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">🗑️ Papierkorb (<span data-count="trash">0</span>)</button>
       </div>
     </div>
   </header>
 
   <!-- Full-Width Mobile Card Grid -->
   <main class="safe-x max-w-6xl mx-auto">
+    <!-- Trash Banner (only shown in Papierkorb tab when non-empty) -->
+    <div id="trashBanner" class="hidden mb-3.5 p-3.5 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2 min-w-0">
+        <span aria-hidden="true" class="text-lg">🗑️</span>
+        <span id="trashBannerText" class="text-xs sm:text-sm font-bold truncate">Projekte im Papierkorb</span>
+      </div>
+      <button type="button" onclick="restoreAllFromTrash()" class="touch-target px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0">
+        ♻️ Alle wiederherstellen
+      </button>
+    </div>
+
     <div id="repoGrid" class="repo-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
       <!-- Rendered via JS -->
     </div>
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden text-center py-12 px-4">
-      <div class="w-14 h-14 mx-auto mb-3 rounded-2xl surface-icon flex items-center justify-center text-2xl" aria-hidden="true">🔍</div>
-      <h2 class="text-base font-bold mb-1">Keine Projekte gefunden</h2>
-      <p class="text-sm text-muted mb-4">Versuche einen anderen Suchbegriff oder Filter.</p>
-      <button type="button" onclick="resetFilters()" class="touch-target surface-pill-active px-5 rounded-xl text-sm font-bold">
+      <div id="emptyStateIcon" class="w-14 h-14 mx-auto mb-3 rounded-2xl surface-icon flex items-center justify-center text-2xl" aria-hidden="true">🔍</div>
+      <h2 id="emptyStateTitle" class="text-base font-bold mb-1">Keine Projekte gefunden</h2>
+      <p id="emptyStateDesc" class="text-sm text-muted mb-4">Versuche einen anderen Suchbegriff oder Filter.</p>
+      <button type="button" id="emptyStateBtn" onclick="resetFilters()" class="touch-target surface-pill-active px-5 rounded-xl text-sm font-bold">
         Filter zurücksetzen
       </button>
     </div>
@@ -589,6 +601,9 @@
 
       <!-- Sticky Thumb-Zone Footer (Always Above Safe Area / System Nav) -->
       <div class="sheet-footer px-4 pt-3 sm:px-6 border-t border-subtle flex items-center gap-2 shrink-0">
+        <button type="button" id="modalTrashBtn" onclick="toggleCurrentRepoTrash()" class="touch-target surface-pill inline-flex items-center justify-center px-3 rounded-xl text-base shrink-0" aria-label="In den Papierkorb" title="In den Papierkorb">
+          🗑️
+        </button>
         <a id="modalBrowserLink" href="#" target="_blank" rel="noopener" class="touch-target flex-1 inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-sm truncate">
           <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           <span class="truncate">GitHub</span>
@@ -668,11 +683,14 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200">
-    <div class="px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold border border-white/15 shadow-xl flex items-center gap-2 whitespace-nowrap">
+  <!-- Toast Notification (with optional Undo button) -->
+  <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200 max-w-[92vw]">
+    <div class="px-4 py-2 rounded-2xl bg-slate-900 text-white text-xs font-bold border border-white/15 shadow-xl flex items-center gap-2.5">
       <span id="toastIcon" aria-hidden="true">✅</span>
-      <span id="toastMessage">Kopiert!</span>
+      <span id="toastMessage" class="truncate">Kopiert!</span>
+      <button type="button" id="toastUndoBtn" onclick="undoLastTrash()" class="hidden px-2.5 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-500 text-white text-xs font-extrabold shrink-0">
+        Rückgängig
+      </button>
     </div>
   </div>
 
@@ -1012,6 +1030,9 @@
     let searchQuery = '';
     let currentTheme = localStorage.getItem('theme') || 'dark';
     let currentPalette = localStorage.getItem('palette') || 'amethyst';
+    let trashedIds = [];
+    try { trashedIds = JSON.parse(localStorage.getItem('trashedRepos') || '[]'); } catch (_) { trashedIds = []; }
+    let lastTrashedId = null;
     let currentModalRepo = null;
     let activeShareUrl = '';
     let activeShareTitle = '';
@@ -1101,13 +1122,91 @@
       applyTheme(currentTheme);
     }
 
+    function saveTrash() {
+      localStorage.setItem('trashedRepos', JSON.stringify(trashedIds));
+    }
+
+    function isTrashed(repoId) {
+      return trashedIds.includes(repoId);
+    }
+
+    function updateFilterCounts() {
+      const active = repositories.filter(r => !isTrashed(r.id));
+      const counts = {
+        all: active.length,
+        flutter: active.filter(r => r.category === 'flutter').length,
+        php: active.filter(r => r.category === 'php').length,
+        other: active.filter(r => r.category === 'other').length,
+        trash: repositories.filter(r => isTrashed(r.id)).length
+      };
+      Object.entries(counts).forEach(([key, val]) => {
+        const el = document.querySelector(`[data-count="${key}"]`);
+        if (el) el.textContent = String(val);
+      });
+    }
+
+    function moveToTrash(repoId) {
+      if (isTrashed(repoId)) return;
+      triggerHaptic(14);
+      trashedIds.push(repoId);
+      lastTrashedId = repoId;
+      saveTrash();
+      const repo = repositories.find(r => r.id === repoId);
+      renderRepositories();
+      showToast(`„${repo ? repo.name : repoId}“ im Papierkorb`, '🗑️', true);
+    }
+
+    function restoreFromTrash(repoId) {
+      triggerHaptic(10);
+      trashedIds = trashedIds.filter(id => id !== repoId);
+      if (lastTrashedId === repoId) lastTrashedId = null;
+      saveTrash();
+      const repo = repositories.find(r => r.id === repoId);
+      renderRepositories();
+      showToast(`„${repo ? repo.name : repoId}“ wiederhergestellt`, '♻️');
+    }
+
+    function undoLastTrash() {
+      if (!lastTrashedId) return;
+      const id = lastTrashedId;
+      lastTrashedId = null;
+      restoreFromTrash(id);
+    }
+
+    function restoreAllFromTrash() {
+      if (trashedIds.length === 0) return;
+      triggerHaptic(12);
+      trashedIds = [];
+      lastTrashedId = null;
+      saveTrash();
+      renderRepositories();
+      showToast('Alle Kacheln wiederhergestellt', '♻️');
+    }
+
+    function toggleCurrentRepoTrash() {
+      if (!currentModalRepo) return;
+      const id = currentModalRepo.id;
+      closeModal();
+      if (isTrashed(id)) {
+        restoreFromTrash(id);
+      } else {
+        moveToTrash(id);
+      }
+    }
+
     function renderRepositories() {
       const grid = document.getElementById('repoGrid');
       const emptyState = document.getElementById('emptyState');
+      const trashBanner = document.getElementById('trashBanner');
       const q = searchQuery.toLowerCase();
+      const viewingTrash = currentFilter === 'trash';
+
+      updateFilterCounts();
 
       const filtered = repositories.filter(repo => {
-        const matchesCat = currentFilter === 'all' || repo.category === currentFilter;
+        const inTrash = isTrashed(repo.id);
+        if (viewingTrash ? !inTrash : inTrash) return false;
+        const matchesCat = viewingTrash || currentFilter === 'all' || repo.category === currentFilter;
         const matchesQuery = !q ||
           repo.name.toLowerCase().includes(q) ||
           repo.shortDesc.toLowerCase().includes(q) ||
@@ -1116,7 +1215,27 @@
         return matchesCat && matchesQuery;
       });
 
+      const totalTrashed = repositories.filter(r => isTrashed(r.id)).length;
+      trashBanner.classList.toggle('hidden', !viewingTrash || totalTrashed === 0);
+      if (viewingTrash && totalTrashed > 0) {
+        document.getElementById('trashBannerText').textContent =
+          totalTrashed === 1 ? '1 Kachel im Papierkorb' : `${totalTrashed} Kacheln im Papierkorb`;
+      }
+
       emptyState.classList.toggle('hidden', filtered.length > 0);
+      if (filtered.length === 0) {
+        if (viewingTrash && !q) {
+          document.getElementById('emptyStateIcon').textContent = '🗑️';
+          document.getElementById('emptyStateTitle').textContent = 'Papierkorb ist leer';
+          document.getElementById('emptyStateDesc').textContent = 'Du kannst Kacheln über das 🗑️-Symbol hierher verschieben und jederzeit wiederherstellen.';
+          document.getElementById('emptyStateBtn').textContent = 'Zurück zu allen Projekten';
+        } else {
+          document.getElementById('emptyStateIcon').textContent = '🔍';
+          document.getElementById('emptyStateTitle').textContent = 'Keine Projekte gefunden';
+          document.getElementById('emptyStateDesc').textContent = 'Versuche einen anderen Suchbegriff oder Filter.';
+          document.getElementById('emptyStateBtn').textContent = 'Filter zurücksetzen';
+        }
+      }
 
       const frag = document.createDocumentFragment();
       filtered.forEach((repo, i) => {
@@ -1129,9 +1248,13 @@
           .map(t => `<span class="text-[11px] px-2 py-0.5 rounded-md surface-pill font-medium">${t}</span>`)
           .join('');
 
+        const trashBtnHtml = viewingTrash
+          ? `<button type="button" onclick="event.stopPropagation(); restoreFromTrash('${repo.id}')" class="touch-target inline-flex items-center justify-center px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0" aria-label="${repo.name} wiederherstellen" title="Wiederherstellen">♻️</button>`
+          : `<button type="button" onclick="event.stopPropagation(); moveToTrash('${repo.id}')" class="touch-target surface-pill inline-flex items-center justify-center rounded-xl text-sm text-muted hover:text-red-500 shrink-0" aria-label="${repo.name} in den Papierkorb legen" title="In den Papierkorb">🗑️</button>`;
+
         article.innerHTML = `
           <div class="space-y-2.5">
-            <div class="flex items-center gap-3">
+            <div class="flex items-start gap-3">
               <div class="w-11 h-11 rounded-xl surface-icon flex items-center justify-center text-2xl shrink-0" aria-hidden="true">${repo.icon}</div>
               <div class="min-w-0 flex-1">
                 <h2 class="fluid-card-title font-bold truncate">${repo.name}</h2>
@@ -1141,6 +1264,7 @@
                   ${repo.directApkUrl ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">APK 📥</span>' : ''}
                 </div>
               </div>
+              ${trashBtnHtml}
             </div>
 
             <p class="fluid-body text-secondary line-clamp-2">${repo.shortDesc}</p>
@@ -1155,19 +1279,25 @@
             </button>
 
             <div class="flex items-center gap-1.5">
-              ${repo.liveUrl ? `
-                <a href="${repo.liveUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-teal-600 text-white font-bold text-xs" aria-label="${repo.name} WebApp öffnen">
-                  <span>🌐</span><span>App</span>
+              ${viewingTrash ? `
+                <button type="button" onclick="event.stopPropagation(); restoreFromTrash('${repo.id}')" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs">
+                  <span>♻️</span><span>Wiederherstellen</span>
+                </button>
+              ` : `
+                ${repo.liveUrl ? `
+                  <a href="${repo.liveUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-teal-600 text-white font-bold text-xs" aria-label="${repo.name} WebApp öffnen">
+                    <span>🌐</span><span>App</span>
+                  </a>
+                ` : ''}
+                ${repo.directApkUrl ? `
+                  <a href="${repo.directApkUrl}" download onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs" aria-label="${repo.name} APK herunterladen">
+                    <span>📥</span><span>APK</span>
+                  </a>
+                ` : ''}
+                <a href="${repo.githubUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target surface-pill inline-flex items-center justify-center rounded-xl text-sm font-bold" aria-label="${repo.name} auf GitHub öffnen" title="GitHub">
+                  ↗
                 </a>
-              ` : ''}
-              ${repo.directApkUrl ? `
-                <a href="${repo.directApkUrl}" download onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs" aria-label="${repo.name} APK herunterladen">
-                  <span>📥</span><span>APK</span>
-                </a>
-              ` : ''}
-              <a href="${repo.githubUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target surface-pill inline-flex items-center justify-center rounded-xl text-sm font-bold" aria-label="${repo.name} auf GitHub öffnen" title="GitHub">
-                ↗
-              </a>
+              `}
             </div>
           </div>
         `;
@@ -1234,6 +1364,12 @@
       document.getElementById('modalCategory').textContent = repo.category.toUpperCase();
       document.getElementById('modalDescription').textContent = repo.fullDesc;
       document.getElementById('modalBrowserLink').href = repo.githubUrl;
+
+      const modalTrashBtn = document.getElementById('modalTrashBtn');
+      const trashed = isTrashed(repo.id);
+      modalTrashBtn.textContent = trashed ? '♻️' : '🗑️';
+      modalTrashBtn.setAttribute('aria-label', trashed ? 'Aus Papierkorb wiederherstellen' : 'In den Papierkorb');
+      modalTrashBtn.setAttribute('title', trashed ? 'Wiederherstellen' : 'In den Papierkorb');
 
       document.getElementById('modalHighlights').innerHTML = repo.highlights
         .map(h => `<li class="flex items-start gap-2"><span class="text-pink-600 dark:text-pink-400 font-bold shrink-0">✓</span><span>${h}</span></li>`)
@@ -1386,13 +1522,18 @@
       }
     }
 
-    function showToast(message, icon = '✅') {
+    function showToast(message, icon = '✅', showUndo = false) {
       const toast = document.getElementById('toastNotification');
+      const undoBtn = document.getElementById('toastUndoBtn');
       document.getElementById('toastMessage').textContent = message;
       document.getElementById('toastIcon').textContent = icon;
+      undoBtn.classList.toggle('hidden', !showUndo);
+      toast.classList.toggle('pointer-events-none', !showUndo);
       toast.classList.remove('opacity-0');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2200);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, showUndo ? 4000 : 2200);
     }
 
     function copyQrUrl() {
