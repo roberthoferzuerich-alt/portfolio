@@ -80,6 +80,107 @@
       --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
 
+    /* Curated Background Color Palettes (Dark & Light) */
+    html.dark[data-palette="ocean"] {
+      --bg: #071322;
+      --surface: #0E1F36;
+      --surface-elevated: #152C4A;
+      --header-bg: rgba(7, 19, 34, 0.88);
+      --icon-bg: rgba(56, 189, 248, 0.12);
+      --accent: #0284C7;
+      --accent-hover: #0369A1;
+    }
+    html.light[data-palette="ocean"] {
+      --bg: #EFF6FC;
+      --surface: #FFFFFF;
+      --surface-elevated: #E0EFFB;
+      --header-bg: rgba(239, 246, 252, 0.90);
+      --icon-bg: #E0F2FE;
+      --accent: #0284C7;
+      --accent-hover: #0369A1;
+    }
+
+    html.dark[data-palette="emerald"] {
+      --bg: #061612;
+      --surface: #0D2620;
+      --surface-elevated: #14362D;
+      --header-bg: rgba(6, 22, 18, 0.88);
+      --icon-bg: rgba(16, 185, 129, 0.12);
+      --accent: #059669;
+      --accent-hover: #047857;
+    }
+    html.light[data-palette="emerald"] {
+      --bg: #EEFBF4;
+      --surface: #FFFFFF;
+      --surface-elevated: #DCFCE7;
+      --header-bg: rgba(238, 251, 244, 0.90);
+      --icon-bg: #DCFCE7;
+      --accent: #059669;
+      --accent-hover: #047857;
+    }
+
+    html.dark[data-palette="sunset"] {
+      --bg: #1A0D12;
+      --surface: #29151D;
+      --surface-elevated: #381D27;
+      --header-bg: rgba(26, 13, 18, 0.88);
+      --icon-bg: rgba(251, 113, 133, 0.12);
+      --accent: #E11D48;
+      --accent-hover: #BE123C;
+    }
+    html.light[data-palette="sunset"] {
+      --bg: #FFF5F2;
+      --surface: #FFFFFF;
+      --surface-elevated: #FFE8E0;
+      --header-bg: rgba(255, 245, 242, 0.90);
+      --icon-bg: #FFEDD5;
+      --accent: #EA580C;
+      --accent-hover: #C2410C;
+    }
+
+    html.dark[data-palette="amber"] {
+      --bg: #15120B;
+      --surface: #231E13;
+      --surface-elevated: #30291B;
+      --header-bg: rgba(21, 18, 11, 0.88);
+      --icon-bg: rgba(245, 158, 11, 0.14);
+      --accent: #D97706;
+      --accent-hover: #B45309;
+    }
+    html.light[data-palette="amber"] {
+      --bg: #FCF9EE;
+      --surface: #FFFFFF;
+      --surface-elevated: #F5EED6;
+      --header-bg: rgba(252, 249, 238, 0.90);
+      --icon-bg: #FEF3C7;
+      --accent: #B45309;
+      --accent-hover: #92400E;
+    }
+
+    html.dark[data-palette="graphite"] {
+      --bg: #0B0D11;
+      --surface: #151921;
+      --surface-elevated: #1E2430;
+      --header-bg: rgba(11, 13, 17, 0.88);
+      --icon-bg: rgba(129, 140, 248, 0.12);
+      --accent: #4F46E5;
+      --accent-hover: #4338CA;
+    }
+    html.light[data-palette="graphite"] {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-elevated: #E2E8F0;
+      --header-bg: rgba(241, 245, 249, 0.90);
+      --icon-bg: #E2E8F0;
+      --accent: #4F46E5;
+      --accent-hover: #4338CA;
+    }
+
+    .palette-swatch-active {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -307,23 +408,36 @@
       <div class="flex items-center gap-1.5 shrink-0">
         <button
           type="button"
+          onclick="openPaletteModal()"
+          class="touch-target surface-pill inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs font-bold"
+          aria-label="Hintergrund-Farbpalette wählen"
+          title="Farbpalette"
+        >
+          <span aria-hidden="true" class="text-base">🎨</span>
+          <span class="hidden sm:inline">Farben</span>
+        </button>
+
+        <button
+          type="button"
           onclick="handleShareOrQr()"
-          class="touch-target surface-pill inline-flex items-center justify-center gap-1.5 px-3 rounded-xl text-xs font-bold"
+          class="touch-target surface-pill inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs font-bold"
           aria-label="Portfolio teilen oder QR-Code öffnen"
+          title="Teilen"
         >
           <span aria-hidden="true" class="text-base">📲</span>
-          <span class="hidden xs:inline">Teilen</span>
+          <span class="hidden sm:inline">Teilen</span>
         </button>
 
         <button
           type="button"
           id="themeToggleBtn"
           onclick="toggleTheme()"
-          class="touch-target surface-pill inline-flex items-center justify-center gap-1.5 px-3 rounded-xl text-xs font-bold"
+          class="touch-target surface-pill inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs font-bold"
           aria-label="Darstellungsmodus wechseln"
+          title="Dunkel / Hell"
         >
           <span id="themeIcon" aria-hidden="true" class="text-base">🌙</span>
-          <span id="themeText">Dunkel</span>
+          <span id="themeText" class="hidden xs:inline">Dunkel</span>
         </button>
       </div>
     </div>
@@ -519,6 +633,36 @@
 
         <button type="button" id="nativeShareBtn" onclick="triggerNativeShare()" class="hidden touch-target w-full rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">
           📤 Direkt über Smartphone teilen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Color Palette Bottom Sheet -->
+  <div id="paletteModal" role="dialog" aria-modal="true" aria-labelledby="paletteModalTitle" class="sheet-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none">
+    <div id="paletteModalBox" class="sheet-panel surface-sheet border-t sm:border w-full sm:max-w-md rounded-t-[24px] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="pt-2.5 pb-1 flex justify-center sm:hidden shrink-0" onclick="closePaletteModal()" aria-hidden="true">
+        <div class="w-10 h-1.5 rounded-full bg-slate-400/40"></div>
+      </div>
+
+      <div class="flex items-center justify-between px-4 py-2 border-b border-subtle">
+        <div class="flex items-center gap-2">
+          <span aria-hidden="true" class="text-base">🎨</span>
+          <h3 id="paletteModalTitle" class="text-sm font-extrabold">Hintergrund-Farbpalette</h3>
+        </div>
+        <button type="button" onclick="closePaletteModal()" class="touch-target surface-pill inline-flex items-center justify-center rounded-xl" aria-label="Schließen">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sheet-footer px-4 pt-4 space-y-4">
+        <div id="paletteGrid" class="grid grid-cols-2 gap-2.5">
+          <!-- Rendered via JS -->
+        </div>
+
+        <button type="button" onclick="toggleTheme()" class="touch-target surface-pill w-full rounded-xl text-xs font-bold inline-flex items-center justify-center gap-2">
+          <span>🌓</span>
+          <span>Zwischen Dunkel &amp; Hell wechseln</span>
         </button>
       </div>
     </div>
@@ -855,9 +999,19 @@
       }
     ];
 
+    const colorPalettes = [
+      { id: 'amethyst', name: 'Amethyst', desc: 'Violett & Pink', darkBg: '#0F0B17', lightBg: '#F8F7FA', accent: '#FF4D79' },
+      { id: 'ocean',    name: 'Mitternacht', desc: 'Tiefblau & Eis', darkBg: '#071322', lightBg: '#EFF6FC', accent: '#0284C7' },
+      { id: 'emerald',  name: 'Smaragd', desc: 'Wald & Mint', darkBg: '#061612', lightBg: '#EEFBF4', accent: '#059669' },
+      { id: 'sunset',   name: 'Sonnenuntergang', desc: 'Bordeaux & Pfirsich', darkBg: '#1A0D12', lightBg: '#FFF5F2', accent: '#EA580C' },
+      { id: 'amber',    name: 'Gold & Schiefer', desc: 'Warm & Creme', darkBg: '#15120B', lightBg: '#FCF9EE', accent: '#D97706' },
+      { id: 'graphite', name: 'Graphit', desc: 'Minimal & Klar', darkBg: '#0B0D11', lightBg: '#F1F5F9', accent: '#4F46E5' }
+    ];
+
     let currentFilter = 'all';
     let searchQuery = '';
     let currentTheme = localStorage.getItem('theme') || 'dark';
+    let currentPalette = localStorage.getItem('palette') || 'amethyst';
     let currentModalRepo = null;
     let activeShareUrl = '';
     let activeShareTitle = '';
@@ -875,11 +1029,69 @@
       root.classList.toggle('dark', isDark);
       root.classList.toggle('light', !isDark);
 
+      const pal = colorPalettes.find(p => p.id === currentPalette) || colorPalettes[0];
+      root.setAttribute('data-palette', pal.id);
+
       document.getElementById('themeIcon').textContent = isDark ? '🌙' : '☀️';
       document.getElementById('themeText').textContent = isDark ? 'Dunkel' : 'Hell';
-      document.getElementById('themeColorMeta').setAttribute('content', isDark ? '#0F0B17' : '#F8F7FA');
+      document.getElementById('themeColorMeta').setAttribute('content', isDark ? pal.darkBg : pal.lightBg);
       document.getElementById('colorSchemeMeta').setAttribute('content', isDark ? 'dark' : 'only light');
       root.style.colorScheme = isDark ? 'dark' : 'only light';
+      renderPaletteGrid();
+    }
+
+    function setPalette(paletteId) {
+      triggerHaptic(10);
+      currentPalette = paletteId;
+      localStorage.setItem('palette', paletteId);
+      applyTheme(currentTheme);
+      const pal = colorPalettes.find(p => p.id === paletteId);
+      if (pal) showToast(`Farbe: ${pal.name}`, '🎨');
+    }
+
+    function renderPaletteGrid() {
+      const grid = document.getElementById('paletteGrid');
+      if (!grid) return;
+      const isDark = currentTheme === 'dark';
+      grid.innerHTML = colorPalettes.map(p => {
+        const active = p.id === currentPalette;
+        const previewBg = isDark ? p.darkBg : p.lightBg;
+        return `
+          <button
+            type="button"
+            onclick="setPalette('${p.id}')"
+            class="touch-target surface-pill ${active ? 'palette-swatch-active' : ''} p-3 rounded-2xl flex items-center gap-2.5 text-left"
+            aria-pressed="${active}"
+          >
+            <span class="w-8 h-8 rounded-xl shrink-0 border border-black/15 dark:border-white/20 flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, ${previewBg} 55%, ${p.accent} 55%);">
+              ${active ? '<span class="text-white text-xs font-black drop-shadow">✓</span>' : ''}
+            </span>
+            <span class="min-w-0">
+              <span class="block text-xs font-bold truncate">${p.name}</span>
+              <span class="block text-[11px] text-muted truncate">${p.desc}</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openPaletteModal() {
+      triggerHaptic(10);
+      renderPaletteGrid();
+      const modal = document.getElementById('paletteModal');
+      const box = document.getElementById('paletteModalBox');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      requestAnimationFrame(() => box.classList.add('is-open'));
+      toggleBodyLock(true);
+    }
+
+    function closePaletteModal() {
+      triggerHaptic(6);
+      const modal = document.getElementById('paletteModal');
+      const box = document.getElementById('paletteModalBox');
+      box.classList.remove('is-open');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      toggleBodyLock(false);
     }
 
     function toggleTheme() {
@@ -1201,8 +1413,12 @@
     document.getElementById('qrModal').addEventListener('click', e => {
       if (e.target.id === 'qrModal') closeQrModal();
     });
+    document.getElementById('paletteModal').addEventListener('click', e => {
+      if (e.target.id === 'paletteModal') closePaletteModal();
+    });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        closePaletteModal();
         closeQrModal();
         closeModal();
       }
