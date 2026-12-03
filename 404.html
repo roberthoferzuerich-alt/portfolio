@@ -577,10 +577,13 @@
           <div class="flex items-center gap-2.5">
             <span class="text-xl" aria-hidden="true">📦</span>
             <div class="min-w-0 flex-1">
-              <a id="modalReleasesHeadingLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 underline decoration-emerald-500/50 underline-offset-2 hover:decoration-emerald-400 transition-colors py-1">
-                <span>Downloads &amp; Releases</span>
-                <span aria-hidden="true" class="text-[11px]">↗</span>
-              </a>
+              <div class="flex items-center gap-2 flex-wrap">
+                <a id="modalReleasesHeadingLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 underline decoration-emerald-500/50 underline-offset-2 hover:decoration-emerald-400 transition-colors py-1">
+                  <span>Downloads &amp; Releases</span>
+                  <span aria-hidden="true" class="text-[11px]">↗</span>
+                </a>
+                <span id="modalReleaseVersion" class="hidden px-2 py-0.5 rounded-md text-[11px] font-bold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30"></span>
+              </div>
               <p class="text-xs text-secondary">App testen, APK installieren oder Code laden</p>
             </div>
           </div>
@@ -936,6 +939,7 @@
         ],
         tech: ["PHP", "Laravel", "MySQL", "Flutter", "Android APK"],
         githubUrl: "https://github.com/roberthoferzuerich-alt/rezeptschatz",
+        releaseRepo: "rezept_schatz",
         liveUrl: "https://rhz.internet-box.ch:8449/download",
         releasesUrl: "https://github.com/roberthoferzuerich-alt/rezept_schatz/releases",
         directApkUrl: "https://github.com/roberthoferzuerich-alt/rezept_schatz/releases/latest/download/app-release.apk"
@@ -1262,6 +1266,8 @@
           ? `<button type="button" onclick="event.stopPropagation(); restoreFromTrash('${repo.id}')" class="touch-target inline-flex items-center justify-center px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0" aria-label="${repo.name} wiederherstellen" title="Wiederherstellen">♻️</button>`
           : `<button type="button" onclick="event.stopPropagation(); moveToTrash('${repo.id}')" class="touch-target surface-pill inline-flex items-center justify-center rounded-xl text-sm text-muted hover:text-red-500 shrink-0" aria-label="${repo.name} in den Papierkorb legen" title="In den Papierkorb">🗑️</button>`;
 
+        const relInfo = getReleaseInfo(repo.id);
+
         article.innerHTML = `
           <div class="space-y-2.5">
             <div class="flex items-start gap-3">
@@ -1270,6 +1276,7 @@
                 <h2 class="fluid-card-title font-bold truncate">${repo.name}</h2>
                 <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
                   <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${repo.badgeColor}">${repo.language}</span>
+                  ${relInfo ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30" title="Aktuelles Release (${relInfo.date})">🏷️ ${relInfo.version}</span>` : ''}
                   ${repo.liveUrl ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">Live 🚀</span>' : ''}
                   ${repo.directApkUrl ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">APK 📥</span>' : ''}
                 </div>
@@ -1396,8 +1403,19 @@
       const releasesHeadingLink = document.getElementById('modalReleasesHeadingLink');
 
       if (releasesHeadingLink) {
-        releasesHeadingLink.href = repo.releasesUrl || `https://github.com/roberthoferzuerich-alt/${repo.id}/releases`;
+        releasesHeadingLink.href = repo.releasesUrl || `https://github.com/roberthoferzuerich-alt/${repo.releaseRepo || repo.id}/releases`;
         releasesHeadingLink.title = repo.releasesUrl ? `${repo.name} Release-Seite öffnen` : `${repo.name} GitHub Releases öffnen`;
+      }
+
+      const relVersionBadge = document.getElementById('modalReleaseVersion');
+      const modalRel = getReleaseInfo(repo.id);
+      if (relVersionBadge) {
+        if (modalRel) {
+          relVersionBadge.textContent = modalRel.date ? `🏷️ ${modalRel.version} • ${modalRel.date}` : `🏷️ ${modalRel.version}`;
+          relVersionBadge.classList.remove('hidden');
+        } else {
+          relVersionBadge.classList.add('hidden');
+        }
       }
 
       webBtn.classList.toggle('hidden', !repo.liveUrl);
@@ -1595,9 +1613,82 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // Live GitHub Release Versions (15-min localStorage cache)
+    const RELEASE_CACHE_KEY = 'portfolioReleaseCache_v1';
+    const RELEASE_CACHE_TTL = 15 * 60 * 1000;
+    let releaseVersions = {};
+    try {
+      const cached = JSON.parse(localStorage.getItem(RELEASE_CACHE_KEY) || '{}');
+      if (cached && cached.data) releaseVersions = cached.data;
+    } catch (_) {}
+
+    function getReleaseInfo(repoId) {
+      return releaseVersions[repoId] || null;
+    }
+
+    function formatReleaseDate(isoStr) {
+      if (!isoStr) return '';
+      try {
+        return new Intl.DateTimeFormat('de-CH', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(isoStr));
+      } catch (_) {
+        return '';
+      }
+    }
+
+    async function fetchLatestReleases() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(RELEASE_CACHE_KEY) || '{}');
+        if (cached.ts && (Date.now() - cached.ts) < RELEASE_CACHE_TTL && cached.data) {
+          return;
+        }
+      } catch (_) {}
+
+      const targets = repositories.filter(r => r.directApkUrl || r.releasesUrl || r.releaseRepo);
+      const updates = { ...releaseVersions };
+      let changed = false;
+
+      await Promise.all(targets.map(async repo => {
+        const ghRepo = repo.releaseRepo || repo.id;
+        try {
+          const res = await fetch(`https://api.github.com/repos/roberthoferzuerich-alt/${ghRepo}/releases/latest`, {
+            headers: { 'Accept': 'application/vnd.github+json' }
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.tag_name) {
+            const info = { version: data.tag_name, date: formatReleaseDate(data.published_at) };
+            if (!updates[repo.id] || updates[repo.id].version !== info.version || updates[repo.id].date !== info.date) {
+              updates[repo.id] = info;
+              changed = true;
+            }
+          }
+        } catch (_) {
+          // ignore network errors silently
+        }
+      }));
+
+      releaseVersions = updates;
+      try {
+        localStorage.setItem(RELEASE_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: releaseVersions }));
+      } catch (_) {}
+
+      if (changed) {
+        renderRepositories();
+        if (currentModalRepo && !document.getElementById('detailModal').classList.contains('pointer-events-none')) {
+          const modalRel = getReleaseInfo(currentModalRepo.id);
+          const badge = document.getElementById('modalReleaseVersion');
+          if (badge && modalRel) {
+            badge.textContent = modalRel.date ? `🏷️ ${modalRel.version} • ${modalRel.date}` : `🏷️ ${modalRel.version}`;
+            badge.classList.remove('hidden');
+          }
+        }
+      }
+    }
+
     // Init
     applyTheme(currentTheme);
     renderRepositories();
+    fetchLatestReleases();
   </script>
 </body>
 </html>
