@@ -734,6 +734,8 @@
         ],
         tech: ["Flutter 3", "Dart", "just_audio", "audio_service", "SQLite", "Material 3", "Provider"],
         githubUrl: "https://github.com/roberthoferzuerich-alt/Suisse-Radio",
+        version: "v1.0.0",
+        releaseDate: "28.11.2026",
         directApkUrl: "https://github.com/roberthoferzuerich-alt/Suisse-Radio/releases/latest/download/app-release.apk"
       },
       {
@@ -754,6 +756,8 @@
         ],
         tech: ["Flutter 3", "Dart", "Riverpod 2", "KI Bildgenerierung", "SQLite", "CanvasKit", "Clean Architecture"],
         githubUrl: "https://github.com/roberthoferzuerich-alt/PhotoKids-Studio",
+        version: "v1.0.1",
+        releaseDate: "25.11.2026",
         liveUrl: "https://roberthoferzuerich-alt.github.io/PhotoKids-Studio/",
         directApkUrl: "https://github.com/roberthoferzuerich-alt/PhotoKids-Studio/releases/latest/download/app-release.apk"
       },
@@ -774,6 +778,8 @@
         ],
         tech: ["Flutter", "Dart", "Riverpod", "WebSockets", "REST API", "WebRTC"],
         githubUrl: "https://github.com/roberthoferzuerich-alt/chatconnect-app",
+        version: "v1.0.6",
+        releaseDate: "25.11.2026",
         directApkUrl: "https://rhz.internet-box.ch:8443/downloads/ChatConnect.apk"
       },
       {
@@ -829,6 +835,8 @@
         ],
         tech: ["Flutter", "Dart", "RichText", "Quill Format"],
         githubUrl: "https://github.com/roberthoferzuerich-alt/EasyQuill",
+        version: "v1.1.0",
+        releaseDate: "01.12.2026",
         liveUrl: "https://roberthoferzuerich-alt.github.io/EasyQuill/",
         releasesUrl: "https://roberthoferzuerich-alt.github.io/EasyQuill/#/releases",
         directApkUrl: "https://github.com/roberthoferzuerich-alt/EasyQuill/releases/latest/download/app-release.apk"
@@ -849,6 +857,8 @@
         ],
         tech: ["Flutter Web", "Dart", "HTML5 Canvas", "Compression"],
         githubUrl: "https://github.com/roberthoferzuerich-alt/resizer",
+        version: "v1.0.0",
+        releaseDate: "30.11.2026",
         liveUrl: "https://roberthoferzuerich-alt.github.io/resizer/",
         directApkUrl: "https://github.com/roberthoferzuerich-alt/resizer/releases/download/v1.0.0/resizer-v1.0.0.apk"
       },
@@ -868,6 +878,8 @@
         ],
         tech: ["Flutter", "Dart", "Charts", "Local Storage"],
         githubUrl: "https://github.com/roberthoferzuerich-alt/NutryPoints",
+        version: "v1.0.0",
+        releaseDate: "03.12.2026",
         liveUrl: "https://roberthoferzuerich-alt.github.io/NutryPoints/",
         releasesUrl: "https://roberthoferzuerich-alt.github.io/NutryPoints/#/releases",
         directApkUrl: "https://github.com/roberthoferzuerich-alt/NutryPoints/releases/latest/download/app-release.apk"
@@ -940,6 +952,8 @@
         tech: ["PHP", "Laravel", "MySQL", "Flutter", "Android APK"],
         githubUrl: "https://github.com/roberthoferzuerich-alt/rezeptschatz",
         releaseRepo: "rezept_schatz",
+        version: "v1.2.3",
+        releaseDate: "02.12.2026",
         liveUrl: "https://rhz.internet-box.ch:8449/download",
         releasesUrl: "https://github.com/roberthoferzuerich-alt/rezept_schatz/releases",
         directApkUrl: "https://github.com/roberthoferzuerich-alt/rezept_schatz/releases/latest/download/app-release.apk"
@@ -1623,7 +1637,12 @@
     } catch (_) {}
 
     function getReleaseInfo(repoId) {
-      return releaseVersions[repoId] || null;
+      if (releaseVersions[repoId]) return releaseVersions[repoId];
+      const repo = repositories.find(r => r.id === repoId);
+      if (repo && repo.version) {
+        return { version: repo.version, date: repo.releaseDate || '' };
+      }
+      return null;
     }
 
     function formatReleaseDate(isoStr) {
