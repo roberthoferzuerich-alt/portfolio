@@ -521,7 +521,7 @@
   </main>
 
   <!-- Native Detail Bottom Sheet (Mobile) / Modal (Tablet & Desktop) -->
-  <div id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="sheet-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none">
+  <div id="detailModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle" class="sheet-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none">
     <div id="modalBox" class="sheet-panel surface-sheet border-t sm:border w-full sm:max-w-xl rounded-t-[24px] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
 
       <!-- Swipe-Down Drag Handle (Mobile) -->
@@ -622,9 +622,9 @@
   </div>
 
   <!-- Native Share & QR Bottom Sheet -->
-  <div id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" class="sheet-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none">
+  <div id="qrModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qrModalTitle" class="sheet-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none">
     <div id="qrModalBox" class="sheet-panel surface-sheet border-t sm:border w-full sm:max-w-sm rounded-t-[24px] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="pt-2.5 pb-1 flex justify-center sm:hidden shrink-0" onclick="closeQrModal()" aria-hidden="true">
+      <div id="qrDragHandle" class="pt-2.5 pb-1 flex justify-center sm:hidden shrink-0 cursor-grab active:cursor-grabbing" onclick="closeQrModal()" aria-hidden="true">
         <div class="w-10 h-1.5 rounded-full bg-slate-400/40"></div>
       </div>
 
@@ -642,7 +642,7 @@
         </div>
 
         <div class="bg-white p-3 rounded-2xl inline-block border border-slate-200">
-          <img id="qrCodeImage" src="" alt="QR-Code" width="184" height="184" class="w-44 h-44 block mx-auto object-contain" loading="lazy" />
+          <img id="qrCodeImage" src="" alt="QR-Code" width="184" height="184" referrerpolicy="no-referrer" class="w-44 h-44 block mx-auto object-contain" loading="lazy" />
         </div>
 
         <div class="flex items-center gap-2">
@@ -660,9 +660,9 @@
   </div>
 
   <!-- Background Color Palette Bottom Sheet -->
-  <div id="paletteModal" role="dialog" aria-modal="true" aria-labelledby="paletteModalTitle" class="sheet-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none">
+  <div id="paletteModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="paletteModalTitle" class="sheet-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none">
     <div id="paletteModalBox" class="sheet-panel surface-sheet border-t sm:border w-full sm:max-w-md rounded-t-[24px] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="pt-2.5 pb-1 flex justify-center sm:hidden shrink-0" onclick="closePaletteModal()" aria-hidden="true">
+      <div id="paletteDragHandle" class="pt-2.5 pb-1 flex justify-center sm:hidden shrink-0 cursor-grab active:cursor-grabbing" onclick="closePaletteModal()" aria-hidden="true">
         <div class="w-10 h-1.5 rounded-full bg-slate-400/40"></div>
       </div>
 
@@ -1054,17 +1054,75 @@
       { id: 'graphite', name: 'Graphit', desc: 'Minimal & Klar', darkBg: '#0B0D11', lightBg: '#F1F5F9', accent: '#4F46E5' }
     ];
 
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function loadValidatedTrash() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem('trashedRepos') || '[]');
+        return Array.isArray(parsed) ? parsed.filter(id => typeof id === 'string') : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
     let currentFilter = 'all';
     let searchQuery = '';
-    let currentTheme = localStorage.getItem('theme') || 'dark';
-    let currentPalette = localStorage.getItem('palette') || 'amethyst';
-    let trashedIds = [];
-    try { trashedIds = JSON.parse(localStorage.getItem('trashedRepos') || '[]'); } catch (_) { trashedIds = []; }
+    const storedTheme = localStorage.getItem('theme');
+    let currentTheme = (storedTheme === 'dark' || storedTheme === 'light') ? storedTheme : 'dark';
+    const storedPalette = localStorage.getItem('palette');
+    let currentPalette = colorPalettes.some(p => p.id === storedPalette) ? storedPalette : 'amethyst';
+    let trashedIds = loadValidatedTrash();
     let lastTrashedId = null;
     let currentModalRepo = null;
     let activeShareUrl = '';
     let activeShareTitle = '';
     let toastTimer = null;
+    let lastFocusedElement = null;
+
+    function updateBackgroundInert() {
+      const anyOpen = ['detailModal', 'qrModal', 'paletteModal'].some(id => {
+        const el = document.getElementById(id);
+        return el && el.getAttribute('aria-hidden') === 'false';
+      });
+      document.querySelectorAll('nav, header, main').forEach(el => {
+        el.inert = anyOpen;
+      });
+      toggleBodyLock(anyOpen);
+      if (!anyOpen && lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+        lastFocusedElement = null;
+      }
+    }
+
+    function showDialog(modalId, boxId) {
+      if (!lastFocusedElement) lastFocusedElement = document.activeElement;
+      const modal = document.getElementById(modalId);
+      const box = document.getElementById(boxId);
+      box.style.transform = '';
+      modal.setAttribute('aria-hidden', 'false');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      requestAnimationFrame(() => box.classList.add('is-open'));
+      updateBackgroundInert();
+      const focusTarget = box.querySelector('button, a[href], input');
+      if (focusTarget) focusTarget.focus({ preventScroll: true });
+    }
+
+    function hideDialog(modalId, boxId) {
+      const modal = document.getElementById(modalId);
+      const box = document.getElementById(boxId);
+      box.style.transform = '';
+      box.classList.remove('is-open');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.setAttribute('aria-hidden', 'true');
+      updateBackgroundInert();
+    }
 
     function triggerHaptic(ms = 8) {
       if (navigator.vibrate) {
@@ -1127,20 +1185,12 @@
     function openPaletteModal() {
       triggerHaptic(10);
       renderPaletteGrid();
-      const modal = document.getElementById('paletteModal');
-      const box = document.getElementById('paletteModalBox');
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      requestAnimationFrame(() => box.classList.add('is-open'));
-      toggleBodyLock(true);
+      showDialog('paletteModal', 'paletteModalBox');
     }
 
     function closePaletteModal() {
       triggerHaptic(6);
-      const modal = document.getElementById('paletteModal');
-      const box = document.getElementById('paletteModalBox');
-      box.classList.remove('is-open');
-      modal.classList.add('opacity-0', 'pointer-events-none');
-      toggleBodyLock(false);
+      hideDialog('paletteModal', 'paletteModalBox');
     }
 
     function toggleTheme() {
@@ -1273,24 +1323,33 @@
         article.onclick = () => openModal(repo.id);
 
         const techTags = repo.tech.slice(0, 3)
-          .map(t => `<span class="text-[11px] px-2 py-0.5 rounded-md surface-pill font-medium">${t}</span>`)
+          .map(t => `<span class="text-[11px] px-2 py-0.5 rounded-md surface-pill font-medium">${escapeHtml(t)}</span>`)
           .join('');
 
+        const safeId = escapeHtml(repo.id);
+        const safeName = escapeHtml(repo.name);
+        const safeDesc = escapeHtml(repo.shortDesc);
+        const safeLang = escapeHtml(repo.language);
+        const safeIcon = escapeHtml(repo.icon);
+
         const trashBtnHtml = viewingTrash
-          ? `<button type="button" onclick="event.stopPropagation(); restoreFromTrash('${repo.id}')" class="touch-target inline-flex items-center justify-center px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0" aria-label="${repo.name} wiederherstellen" title="Wiederherstellen">♻️</button>`
-          : `<button type="button" onclick="event.stopPropagation(); moveToTrash('${repo.id}')" class="touch-target surface-pill inline-flex items-center justify-center rounded-xl text-sm text-muted hover:text-red-500 shrink-0" aria-label="${repo.name} in den Papierkorb legen" title="In den Papierkorb">🗑️</button>`;
+          ? `<button type="button" onclick="event.stopPropagation(); restoreFromTrash('${safeId}')" class="touch-target inline-flex items-center justify-center px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0" aria-label="${safeName} wiederherstellen" title="Wiederherstellen">♻️</button>`
+          : `<button type="button" onclick="event.stopPropagation(); moveToTrash('${safeId}')" class="touch-target surface-pill inline-flex items-center justify-center rounded-xl text-sm text-muted hover:text-red-500 shrink-0" aria-label="${safeName} in den Papierkorb legen" title="In den Papierkorb">🗑️</button>`;
 
         const relInfo = getReleaseInfo(repo.id);
+        const relBadgeHtml = relInfo
+          ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30" title="Aktuelles Release (${escapeHtml(relInfo.date)})">🏷️ ${escapeHtml(relInfo.version)}</span>`
+          : '';
 
         article.innerHTML = `
           <div class="space-y-2.5">
             <div class="flex items-start gap-3">
-              <div class="w-11 h-11 rounded-xl surface-icon flex items-center justify-center text-2xl shrink-0" aria-hidden="true">${repo.icon}</div>
+              <div class="w-11 h-11 rounded-xl surface-icon flex items-center justify-center text-2xl shrink-0" aria-hidden="true">${safeIcon}</div>
               <div class="min-w-0 flex-1">
-                <h2 class="fluid-card-title font-bold truncate">${repo.name}</h2>
+                <h2 class="fluid-card-title font-bold truncate">${safeName}</h2>
                 <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${repo.badgeColor}">${repo.language}</span>
-                  ${relInfo ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30" title="Aktuelles Release (${relInfo.date})">🏷️ ${relInfo.version}</span>` : ''}
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${repo.badgeColor}">${safeLang}</span>
+                  ${relBadgeHtml}
                   ${repo.liveUrl ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">Live 🚀</span>' : ''}
                   ${repo.directApkUrl ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">APK 📥</span>' : ''}
                 </div>
@@ -1298,34 +1357,34 @@
               ${trashBtnHtml}
             </div>
 
-            <p class="fluid-body text-secondary line-clamp-2">${repo.shortDesc}</p>
+            <p class="fluid-body text-secondary line-clamp-2">${safeDesc}</p>
 
             <div class="flex items-center gap-1.5 flex-wrap">${techTags}</div>
           </div>
 
           <div class="pt-2.5 border-t border-subtle flex items-center justify-between gap-2">
-            <button type="button" onclick="event.stopPropagation(); openModal('${repo.id}')" class="touch-target inline-flex items-center gap-1 px-2 -ml-2 rounded-xl text-pink-600 dark:text-pink-400 font-bold text-sm">
+            <button type="button" onclick="event.stopPropagation(); openModal('${safeId}')" class="touch-target inline-flex items-center gap-1 px-2 -ml-2 rounded-xl text-pink-600 dark:text-pink-400 font-bold text-sm">
               <span>Details</span>
               <span aria-hidden="true">→</span>
             </button>
 
             <div class="flex items-center gap-1.5">
               ${viewingTrash ? `
-                <button type="button" onclick="event.stopPropagation(); restoreFromTrash('${repo.id}')" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs">
+                <button type="button" onclick="event.stopPropagation(); restoreFromTrash('${safeId}')" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs">
                   <span>♻️</span><span>Wiederherstellen</span>
                 </button>
               ` : `
                 ${repo.liveUrl ? `
-                  <a href="${repo.liveUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-teal-600 text-white font-bold text-xs" aria-label="${repo.name} WebApp öffnen">
+                  <a href="${escapeHtml(repo.liveUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-teal-600 text-white font-bold text-xs" aria-label="${safeName} WebApp öffnen">
                     <span>🌐</span><span>App</span>
                   </a>
                 ` : ''}
                 ${repo.directApkUrl ? `
-                  <a href="${repo.directApkUrl}" download onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs" aria-label="${repo.name} APK herunterladen">
+                  <a href="${escapeHtml(repo.directApkUrl)}" download rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs" aria-label="${safeName} APK herunterladen">
                     <span>📥</span><span>APK</span>
                   </a>
                 ` : ''}
-                <a href="${repo.githubUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target surface-pill inline-flex items-center justify-center rounded-xl text-sm font-bold" aria-label="${repo.name} auf GitHub öffnen" title="GitHub">
+                <a href="${escapeHtml(repo.githubUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target surface-pill inline-flex items-center justify-center rounded-xl text-sm font-bold" aria-label="${safeName} auf GitHub öffnen" title="GitHub">
                   ↗
                 </a>
               `}
@@ -1403,11 +1462,11 @@
       modalTrashBtn.setAttribute('title', trashed ? 'Wiederherstellen' : 'In den Papierkorb');
 
       document.getElementById('modalHighlights').innerHTML = repo.highlights
-        .map(h => `<li class="flex items-start gap-2"><span class="text-pink-600 dark:text-pink-400 font-bold shrink-0">✓</span><span>${h}</span></li>`)
+        .map(h => `<li class="flex items-start gap-2"><span class="text-pink-600 dark:text-pink-400 font-bold shrink-0">✓</span><span>${escapeHtml(h)}</span></li>`)
         .join('');
 
       document.getElementById('modalTech').innerHTML = repo.tech
-        .map(t => `<span class="surface-pill px-2.5 py-1 rounded-lg text-xs font-semibold">${t}</span>`)
+        .map(t => `<span class="surface-pill px-2.5 py-1 rounded-lg text-xs font-semibold">${escapeHtml(t)}</span>`)
         .join('');
 
       const webBtn = document.getElementById('modalWebBtn');
@@ -1459,28 +1518,19 @@
       zipBtn.href = `https://github.com/roberthoferzuerich-alt/${repo.id}/archive/refs/heads/main.zip`;
 
       document.getElementById('modalScrollArea').scrollTop = 0;
-      const modal = document.getElementById('detailModal');
-      const box = document.getElementById('modalBox');
-      box.style.transform = '';
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      requestAnimationFrame(() => box.classList.add('is-open'));
-      toggleBodyLock(true);
+      showDialog('detailModal', 'modalBox');
     }
 
     function closeModal() {
       triggerHaptic(6);
-      const modal = document.getElementById('detailModal');
-      const box = document.getElementById('modalBox');
-      box.style.transform = '';
-      box.classList.remove('is-open');
-      modal.classList.add('opacity-0', 'pointer-events-none');
-      toggleBodyLock(false);
+      hideDialog('detailModal', 'modalBox');
     }
 
-    // Native Swipe-Down-to-Close Gesture on Mobile Bottom Sheet
-    (function initSheetSwipe() {
-      const handle = document.getElementById('detailDragHandle');
-      const box = document.getElementById('modalBox');
+    // Native Swipe-Down-to-Close Gesture on all Mobile Bottom Sheets
+    function bindSheetSwipe(handleId, boxId, onClose) {
+      const handle = document.getElementById(handleId);
+      const box = document.getElementById(boxId);
+      if (!handle || !box) return;
       let startY = 0;
       let deltaY = 0;
 
@@ -1498,12 +1548,15 @@
       handle.addEventListener('touchend', () => {
         box.style.transition = '';
         if (deltaY > 90) {
-          closeModal();
+          onClose();
         } else {
           box.style.transform = '';
         }
       }, { passive: true });
-    })();
+    }
+    bindSheetSwipe('detailDragHandle', 'modalBox', closeModal);
+    bindSheetSwipe('qrDragHandle', 'qrModalBox', closeQrModal);
+    bindSheetSwipe('paletteDragHandle', 'paletteModalBox', closePaletteModal);
 
     function handleShareOrQr() {
       triggerHaptic(10);
@@ -1536,16 +1589,12 @@
       document.getElementById('qrCodeImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(targetUrl)}`;
       document.getElementById('nativeShareBtn').classList.toggle('hidden', !navigator.share);
 
-      const modal = document.getElementById('qrModal');
-      const box = document.getElementById('qrModalBox');
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      requestAnimationFrame(() => box.classList.add('is-open'));
-      toggleBodyLock(true);
+      showDialog('qrModal', 'qrModalBox');
     }
 
     function openCurrentProjectQr() {
       if (!currentModalRepo) return;
-      const url = currentModalRepo.directApkUrl || currentModalRepo.liveUrl || `https://github.com/roberthoferzuerich-alt/${currentModalRepo.id}/releases`;
+      const url = currentModalRepo.directApkUrl || currentModalRepo.liveUrl || `https://github.com/roberthoferzuerich-alt/${currentModalRepo.releaseRepo || currentModalRepo.id}/releases`;
       const sub = currentModalRepo.directApkUrl
         ? 'QR-Code für den direkten Android APK-Download:'
         : (currentModalRepo.liveUrl ? 'QR-Code für die Live WebApp:' : 'QR-Code für die Projekt-Releases:');
@@ -1554,13 +1603,7 @@
 
     function closeQrModal() {
       triggerHaptic(6);
-      const modal = document.getElementById('qrModal');
-      const box = document.getElementById('qrModalBox');
-      box.classList.remove('is-open');
-      modal.classList.add('opacity-0', 'pointer-events-none');
-      if (document.getElementById('detailModal').classList.contains('pointer-events-none')) {
-        toggleBodyLock(false);
-      }
+      hideDialog('qrModal', 'qrModalBox');
     }
 
     function triggerNativeShare() {
@@ -1627,14 +1670,30 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Live GitHub Release Versions (15-min localStorage cache)
+    // Live GitHub Release Versions (15-min localStorage cache, validated & timeout-protected)
     const RELEASE_CACHE_KEY = 'portfolioReleaseCache_v1';
     const RELEASE_CACHE_TTL = 15 * 60 * 1000;
     let releaseVersions = {};
     try {
       const cached = JSON.parse(localStorage.getItem(RELEASE_CACHE_KEY) || '{}');
-      if (cached && cached.data) releaseVersions = cached.data;
+      if (cached && cached.data && typeof cached.data === 'object' && !Array.isArray(cached.data)) {
+        Object.entries(cached.data).forEach(([k, v]) => {
+          if (v && typeof v === 'object' && typeof v.version === 'string') {
+            releaseVersions[k] = { version: v.version, date: typeof v.date === 'string' ? v.date : '' };
+          }
+        });
+      }
     } catch (_) {}
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
 
     function getReleaseInfo(repoId) {
       if (releaseVersions[repoId]) return releaseVersions[repoId];
@@ -1666,15 +1725,18 @@
       const updates = { ...releaseVersions };
       let changed = false;
 
+      let rateLimited = false;
       await Promise.all(targets.map(async repo => {
+        if (rateLimited) return;
         const ghRepo = repo.releaseRepo || repo.id;
         try {
-          const res = await fetch(`https://api.github.com/repos/roberthoferzuerich-alt/${ghRepo}/releases/latest`, {
+          const res = await fetchWithTimeout(`https://api.github.com/repos/roberthoferzuerich-alt/${ghRepo}/releases/latest`, {
             headers: { 'Accept': 'application/vnd.github+json' }
-          });
+          }, 5000);
+          if (res.status === 403) { rateLimited = true; return; }
           if (!res.ok) return;
           const data = await res.json();
-          if (data && data.tag_name) {
+          if (data && typeof data.tag_name === 'string') {
             const info = { version: data.tag_name, date: formatReleaseDate(data.published_at) };
             if (!updates[repo.id] || updates[repo.id].version !== info.version || updates[repo.id].date !== info.date) {
               updates[repo.id] = info;
@@ -1682,7 +1744,7 @@
             }
           }
         } catch (_) {
-          // ignore network errors silently
+          // ignore network / timeout errors silently
         }
       }));
 
