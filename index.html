@@ -923,20 +923,22 @@
       },
       {
         id: "terminli",
-        name: "terminli",
+        name: "Terminli",
         category: "php",
         icon: "📅",
-        language: "PHP / Blade",
+        language: "PHP 8.3 / Laravel 13",
         badgeColor: "bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30",
-        shortDesc: "Schweizer Termin-Finder und Umfrage-Tool (Doodle-Alternative).",
-        fullDesc: "Schlanke Schweizer Alternative zu Doodle für Freunde, Vereine und Teams – Terminumfragen ohne Benutzerkonto erstellen.",
+        shortDesc: "Schweizer Termin-Finder, Umfrage-Tool (Doodle-Alternative) & User-Stories-Manager.",
+        fullDesc: "Moderne, datenschutzfreundliche Webapplikation zur Terminfindung, Abstimmung und Anforderungsverwaltung. Teilnehmer stimmen ohne Benutzerkonto per UUID-Link ab – inklusive Edit-Token, User-Stories-Management und integriertem Benutzerhandbuch (/handbuch).",
         highlights: [
-          "Terminumfragen mit wenigen Klicks erstellen",
-          "Klare Übersicht mit Ja/Nein/Vielleicht-Abstimmungen",
-          "Datensparsam und schnell auf allen Geräten nutzbar"
+          "Terminfindung & Umfragen mit Teilnahme ohne Registrierung (UUID-URL & Edit-Token)",
+          "User Stories Management inkl. Priorisierung, Live-Vorschau & Export",
+          "Integriertes Benutzerhandbuch direkt unter /handbuch",
+          "Dashboard & Profilverwaltung mit Laravel Breeze, Tailwind CSS & Vite"
         ],
-        tech: ["PHP", "Laravel", "Blade", "Responsive Web"],
-        githubUrl: "https://github.com/roberthoferzuerich-alt/terminli"
+        tech: ["PHP 8.3", "Laravel 13", "Blade", "Tailwind CSS", "Vite", "SQLite / MySQL"],
+        githubUrl: "https://github.com/roberthoferzuerich-alt/terminli",
+        launchUrl: "http://thermindli.test:8080"
       },
       {
         id: "rezeptschatz",
@@ -1394,7 +1396,7 @@
                   </a>
                 ` : ''}
                 ${repo.launchUrl ? `
-                  <a href="${escapeHtml(repo.launchUrl)}" onclick="event.stopPropagation(); triggerHaptic(); showToast('Starte ${safeName}…', '▶️');" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs" aria-label="${safeName} lokal starten" title="Lokal starten (erfordert Windows-Protokoll-Registrierung)">
+                  <a href="${escapeHtml(repo.launchUrl)}" ${/^https?:\/\//i.test(repo.launchUrl) ? 'target="_blank" rel="noopener"' : ''} onclick="event.stopPropagation(); triggerHaptic(); showToast('Starte ${safeName}…', '▶️');" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs" aria-label="${safeName} lokal starten" title="Lokal starten">
                     <span>▶️</span><span>Starten</span>
                   </a>
                 ` : ''}
@@ -1522,6 +1524,13 @@
         launchBtn.classList.toggle('hidden', !repo.launchUrl);
         if (repo.launchUrl) {
           launchBtn.href = repo.launchUrl;
+          if (/^https?:\/\//i.test(repo.launchUrl)) {
+            launchBtn.setAttribute('target', '_blank');
+            launchBtn.setAttribute('rel', 'noopener');
+          } else {
+            launchBtn.removeAttribute('target');
+            launchBtn.removeAttribute('rel');
+          }
         }
       }
 

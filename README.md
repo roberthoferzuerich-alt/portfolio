@@ -21,7 +21,7 @@
 
 ### 🐘 PHP & Laravel Backend
 * **[chatconnect-backend](https://github.com/roberthoferzuerich-alt/chatconnect-backend)** – Leistungsstarkes Backend & REST/WebSocket-API für das ChatConnect-System.
-* **[terminli](https://github.com/roberthoferzuerich-alt/terminli)** – Schweizer Terminumfrage-Tool (Doodle-Alternative) zur schnellen Terminfindung.
+* **[Terminli](https://github.com/roberthoferzuerich-alt/terminli)** – Schweizer Terminumfrage-Tool (Doodle-Alternative) & User-Stories-Manager auf Basis von PHP 8.3 / Laravel 13, Tailwind CSS und Vite (inkl. integriertem Benutzerhandbuch `/handbuch`).
 * **[rezeptschatz](https://github.com/roberthoferzuerich-alt/rezeptschatz)** – Digitale Rezeptsammlung zum Organisieren und Kochen von Familienrezepten.
 * **[mail-clone-backend](https://github.com/roberthoferzuerich-alt/mail-clone-backend)** – Backend-Dienste und Server-Schnittstellen für die Mail-Clone Applikation.
 * **[pi-deployer](https://github.com/roberthoferzuerich-alt/pi-deployer)** – Automatisches Deployment- und Verwaltungstool für Raspberry Pi Einplatinencomputer.
