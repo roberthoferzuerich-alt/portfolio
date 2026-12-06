@@ -592,6 +592,9 @@
             <a id="modalWebBtn" href="#" target="_blank" rel="noopener" class="hidden touch-target col-span-2 inline-flex items-center justify-center gap-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs">
               <span>🌐 WebApp öffnen</span>
             </a>
+            <a id="modalLaunchBtn" href="#" onclick="triggerHaptic(); showToast('Starte lokale App…', '▶️');" class="hidden touch-target col-span-2 inline-flex items-center justify-center gap-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs">
+              <span>▶️ Programm lokal starten</span>
+            </a>
             <a id="modalReleaseBtn" href="#" target="_blank" rel="noopener" class="touch-target inline-flex items-center justify-center gap-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
               <span>📥 Release (.apk)</span>
             </a>
@@ -1045,7 +1048,8 @@
         ],
         tech: ["Java 17+", "Zero Dependencies", "AWT / Swing", "Multi-Thread Rasterizer", "Z-Buffer", "Binary & ASCII STL"],
         githubUrl: "https://github.com/roberthoferzuerich-alt/java-stl-viewer",
-        directJarUrl: "https://github.com/roberthoferzuerich-alt/java-stl-viewer/raw/main/STLViewer.jar"
+        directJarUrl: "https://github.com/roberthoferzuerich-alt/java-stl-viewer/raw/main/STLViewer.jar",
+        launchUrl: "stlviewer://open"
       }
     ];
 
@@ -1389,6 +1393,11 @@
                     <span>📥</span><span>APK</span>
                   </a>
                 ` : ''}
+                ${repo.launchUrl ? `
+                  <a href="${escapeHtml(repo.launchUrl)}" onclick="event.stopPropagation(); triggerHaptic(); showToast('Starte ${safeName}…', '▶️');" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs" aria-label="${safeName} lokal starten" title="Lokal starten (erfordert Windows-Protokoll-Registrierung)">
+                    <span>▶️</span><span>Starten</span>
+                  </a>
+                ` : ''}
                 ${repo.directJarUrl ? `
                   <a href="${escapeHtml(repo.directJarUrl)}" download rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-amber-600 text-white font-bold text-xs" aria-label="${safeName} JAR herunterladen">
                     <span>📥</span><span>JAR</span>
@@ -1480,6 +1489,7 @@
         .join('');
 
       const webBtn = document.getElementById('modalWebBtn');
+      const launchBtn = document.getElementById('modalLaunchBtn');
       const releaseBtn = document.getElementById('modalReleaseBtn');
       const zipBtn = document.getElementById('modalZipBtn');
       const liveBtn = document.getElementById('modalLiveDemo');
@@ -1506,6 +1516,13 @@
       if (repo.liveUrl) {
         webBtn.href = repo.liveUrl;
         liveBtn.href = repo.liveUrl;
+      }
+
+      if (launchBtn) {
+        launchBtn.classList.toggle('hidden', !repo.launchUrl);
+        if (repo.launchUrl) {
+          launchBtn.href = repo.launchUrl;
+        }
       }
 
       if (repo.directApkUrl) {
