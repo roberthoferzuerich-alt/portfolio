@@ -592,6 +592,9 @@
             <a id="modalWebBtn" href="#" target="_blank" rel="noopener" class="hidden touch-target col-span-2 inline-flex items-center justify-center gap-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs">
               <span>🌐 WebApp öffnen</span>
             </a>
+            <a id="modalManualBtn" href="#" target="_blank" rel="noopener" class="hidden touch-target col-span-2 inline-flex items-center justify-center gap-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs">
+              <span>📖 Benutzerhandbuch öffnen</span>
+            </a>
             <a id="modalLaunchBtn" href="#" onclick="triggerHaptic(); showToast('Starte lokale App…', '▶️');" class="hidden touch-target col-span-2 inline-flex items-center justify-center gap-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs">
               <span>▶️ Programm lokal starten</span>
             </a>
@@ -938,7 +941,9 @@
         ],
         tech: ["PHP 8.3", "Laravel 13", "Blade", "Tailwind CSS", "Vite", "SQLite / MySQL"],
         githubUrl: "https://github.com/roberthoferzuerich-alt/terminli",
-        liveUrl: "https://rhz.internet-box.ch:8446"
+        liveUrl: "https://rhz.internet-box.ch:8446",
+        liveLabel: "Live Test",
+        manualUrl: "https://rhz.internet-box.ch:8446/handbuch"
       },
       {
         id: "rezeptschatz",
@@ -1386,8 +1391,13 @@
                 </button>
               ` : `
                 ${repo.liveUrl ? `
-                  <a href="${escapeHtml(repo.liveUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-teal-600 text-white font-bold text-xs" aria-label="${safeName} WebApp öffnen">
-                    <span>🌐</span><span>App</span>
+                  <a href="${escapeHtml(repo.liveUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-teal-600 text-white font-bold text-xs" aria-label="${safeName} ${escapeHtml(repo.liveLabel || 'WebApp')} öffnen">
+                    <span>🌐</span><span>${escapeHtml(repo.liveLabel || 'App')}</span>
+                  </a>
+                ` : ''}
+                ${repo.manualUrl ? `
+                  <a href="${escapeHtml(repo.manualUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs" aria-label="${safeName} Benutzerhandbuch öffnen" title="Benutzerhandbuch">
+                    <span>📖</span><span>Handbuch</span>
                   </a>
                 ` : ''}
                 ${repo.directApkUrl ? `
@@ -1491,6 +1501,7 @@
         .join('');
 
       const webBtn = document.getElementById('modalWebBtn');
+      const manualBtn = document.getElementById('modalManualBtn');
       const launchBtn = document.getElementById('modalLaunchBtn');
       const releaseBtn = document.getElementById('modalReleaseBtn');
       const zipBtn = document.getElementById('modalZipBtn');
@@ -1518,6 +1529,15 @@
       if (repo.liveUrl) {
         webBtn.href = repo.liveUrl;
         liveBtn.href = repo.liveUrl;
+        webBtn.querySelector('span').textContent = `🌐 ${repo.liveLabel || 'WebApp'} öffnen`;
+        liveBtn.querySelector('span').textContent = `🚀 ${repo.liveLabel || 'Live Demo'}`;
+      }
+
+      if (manualBtn) {
+        manualBtn.classList.toggle('hidden', !repo.manualUrl);
+        if (repo.manualUrl) {
+          manualBtn.href = repo.manualUrl;
+        }
       }
 
       if (launchBtn) {

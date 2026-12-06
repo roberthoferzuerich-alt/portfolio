@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="de" class="dark">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -11,8 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Robert Hofer">
   <meta name="format-detection" content="telephone=no">
-  <meta name="description"
-    content="Robert Hofer – Portfolio & Repositories Showcase: Flutter Mobile/Web Apps, Laravel Backend & Tools">
+  <meta name="description" content="Robert Hofer – Portfolio & Repositories Showcase: Flutter Mobile/Web Apps, Laravel Backend & Tools">
   <title>Robert Hofer – Portfolio Showcase 🚀🇨🇭</title>
 
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -92,7 +90,6 @@
       --accent: #0284C7;
       --accent-hover: #0369A1;
     }
-
     html.light[data-palette="ocean"] {
       --bg: #EFF6FC;
       --surface: #FFFFFF;
@@ -112,7 +109,6 @@
       --accent: #059669;
       --accent-hover: #047857;
     }
-
     html.light[data-palette="emerald"] {
       --bg: #EEFBF4;
       --surface: #FFFFFF;
@@ -132,7 +128,6 @@
       --accent: #E11D48;
       --accent-hover: #BE123C;
     }
-
     html.light[data-palette="sunset"] {
       --bg: #FFF5F2;
       --surface: #FFFFFF;
@@ -152,7 +147,6 @@
       --accent: #D97706;
       --accent-hover: #B45309;
     }
-
     html.light[data-palette="amber"] {
       --bg: #FCF9EE;
       --surface: #FFFFFF;
@@ -172,7 +166,6 @@
       --accent: #4F46E5;
       --accent-hover: #4338CA;
     }
-
     html.light[data-palette="graphite"] {
       --bg: #F1F5F9;
       --surface: #FFFFFF;
@@ -188,9 +181,7 @@
       box-shadow: 0 0 0 2px var(--accent);
     }
 
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -218,17 +209,14 @@
       font-size: clamp(1.35rem, 5.2vw, 2.65rem);
       line-height: 1.15;
     }
-
     .fluid-subtitle {
       font-size: clamp(0.875rem, 2.6vw, 1rem);
       line-height: 1.45;
     }
-
     .fluid-card-title {
       font-size: clamp(1rem, 3.4vw, 1.125rem);
       line-height: 1.3;
     }
-
     .fluid-body {
       font-size: clamp(0.875rem, 2.5vw, 0.9375rem);
       line-height: 1.5;
@@ -256,14 +244,12 @@
       box-shadow: var(--shadow-card);
       transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease;
     }
-
     @media (hover: hover) {
       .surface-card:hover {
         border-color: var(--accent);
         transform: translateY(-2px);
       }
     }
-
     .surface-card:active {
       transform: scale(0.985);
     }
@@ -273,11 +259,9 @@
       border: 1px solid var(--border);
       color: var(--text);
     }
-
     .surface-input::placeholder {
       color: var(--text-muted);
     }
-
     .surface-input:focus {
       outline: none;
       border-color: var(--accent);
@@ -289,7 +273,6 @@
       border: 1px solid var(--border);
       color: var(--text-secondary);
     }
-
     .surface-pill-active {
       background-color: var(--accent);
       border: 1px solid transparent;
@@ -307,17 +290,9 @@
       color: var(--text);
     }
 
-    .text-secondary {
-      color: var(--text-secondary);
-    }
-
-    .text-muted {
-      color: var(--text-muted);
-    }
-
-    .border-subtle {
-      border-color: var(--border);
-    }
+    .text-secondary { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+    .border-subtle { border-color: var(--border); }
 
     /* 60 FPS GPU-Accelerated Interactions & Animations */
     .touch-target {
@@ -325,23 +300,14 @@
       min-height: 44px;
       transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.14s ease;
     }
-
     .touch-target:active {
       transform: scale(0.96);
     }
 
     @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translate3d(0, 12px, 0);
-      }
-
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
+      from { opacity: 0; transform: translate3d(0, 12px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
-
     .animate-card {
       animation: fadeInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) backwards;
     }
@@ -360,7 +326,6 @@
       max-height: 88vh;
       max-height: 88dvh;
     }
-
     .sheet-panel.is-open {
       transform: translate3d(0, 0, 0);
     }
@@ -376,12 +341,10 @@
         transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
         max-height: 88dvh;
       }
-
       .sheet-panel.is-open {
         transform: scale3d(1, 1, 1);
         opacity: 1;
       }
-
       .sheet-footer {
         padding-bottom: 1.25rem;
       }
@@ -393,11 +356,9 @@
         padding-top: 0.75rem !important;
         padding-bottom: 0.75rem !important;
       }
-
       .repo-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       }
-
       .sheet-panel {
         max-height: 94dvh !important;
       }
@@ -412,14 +373,8 @@
     }
 
     /* Scrollbar Utilities */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .sheet-scroll {
       -webkit-overflow-scrolling: touch;
@@ -427,10 +382,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
@@ -438,7 +390,6 @@
     }
   </style>
 </head>
-
 <body>
 
   <!-- Sticky Mobile-First App Bar -->
@@ -455,23 +406,36 @@
 
       <!-- 44x44px Thumb-Friendly Top Actions -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" onclick="openPaletteModal()"
+        <button
+          type="button"
+          onclick="openPaletteModal()"
           class="touch-target surface-pill inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs font-bold"
-          aria-label="Hintergrund-Farbpalette wählen" title="Farbpalette">
+          aria-label="Hintergrund-Farbpalette wählen"
+          title="Farbpalette"
+        >
           <span aria-hidden="true" class="text-base">🎨</span>
           <span class="hidden sm:inline">Farben</span>
         </button>
 
-        <button type="button" onclick="handleShareOrQr()"
+        <button
+          type="button"
+          onclick="handleShareOrQr()"
           class="touch-target surface-pill inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs font-bold"
-          aria-label="Portfolio teilen oder QR-Code öffnen" title="Teilen">
+          aria-label="Portfolio teilen oder QR-Code öffnen"
+          title="Teilen"
+        >
           <span aria-hidden="true" class="text-base">📲</span>
           <span class="hidden sm:inline">Teilen</span>
         </button>
 
-        <button type="button" id="themeToggleBtn" onclick="toggleTheme()"
+        <button
+          type="button"
+          id="themeToggleBtn"
+          onclick="toggleTheme()"
           class="touch-target surface-pill inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs font-bold"
-          aria-label="Darstellungsmodus wechseln" title="Dunkel / Hell">
+          aria-label="Darstellungsmodus wechseln"
+          title="Dunkel / Hell"
+        >
           <span id="themeIcon" aria-hidden="true" class="text-base">🌙</span>
           <span id="themeText" class="hidden xs:inline">Dunkel</span>
         </button>
@@ -486,7 +450,7 @@
         Portfolio Showcase 🚀
       </h1>
       <p class="fluid-subtitle text-secondary">
-        13 Projekte aus Flutter, Laravel &amp; Developer-Tools – direkt testen oder herunterladen.
+        17 Projekte aus Flutter, Laravel &amp; Developer-Tools – direkt testen oder herunterladen.
       </p>
     </div>
 
@@ -494,42 +458,36 @@
     <div class="max-w-3xl mx-auto flex flex-col gap-2.5 sm:flex-row sm:items-center">
       <!-- Search Input (16px on mobile prevents iOS Safari auto-zoom) -->
       <div class="relative flex-1 min-w-0">
-        <svg class="w-5 h-5 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none"
-          stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        <svg class="w-5 h-5 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
-        <input type="search" id="searchInput" placeholder="Projekt oder Tech suchen..."
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Projekt oder Tech suchen..."
           aria-label="Projekte durchsuchen"
-          class="surface-input w-full min-h-[48px] pl-11 pr-12 rounded-2xl text-base sm:text-sm" autocomplete="off"
-          spellcheck="false" />
-        <button type="button" id="clearSearchBtn" onclick="clearSearch()"
+          class="surface-input w-full min-h-[48px] pl-11 pr-12 rounded-2xl text-base sm:text-sm"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button
+          type="button"
+          id="clearSearchBtn"
+          onclick="clearSearch()"
           class="hidden touch-target absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-xl text-muted"
-          aria-label="Suche leeren">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          aria-label="Suche leeren"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
       <!-- Horizontal Swipeable 44px Filter Pills -->
-      <div id="filterContainer" role="tablist" aria-label="Projektkategorien"
-        class="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 py-0.5 shrink-0">
-        <button type="button" role="tab" aria-selected="true" onclick="setFilter('all')" data-filter="all"
-          class="filter-btn touch-target surface-pill-active px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">Alle
-          (<span data-count="all">17</span>)</button>
-        <button type="button" role="tab" aria-selected="false" onclick="setFilter('flutter')" data-filter="flutter"
-          class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">Flutter 💙
-          (<span data-count="flutter">8</span>)</button>
-        <button type="button" role="tab" aria-selected="false" onclick="setFilter('php')" data-filter="php"
-          class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">PHP/Laravel
-          🐘 (<span data-count="php">6</span>)</button>
-        <button type="button" role="tab" aria-selected="false" onclick="setFilter('other')" data-filter="other"
-          class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">Tools ⚙️
-          (<span data-count="other">3</span>)</button>
-        <button type="button" role="tab" aria-selected="false" onclick="setFilter('trash')" data-filter="trash"
-          class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">🗑️
-          Papierkorb (<span data-count="trash">0</span>)</button>
+      <div id="filterContainer" role="tablist" aria-label="Projektkategorien" class="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 py-0.5 shrink-0">
+        <button type="button" role="tab" aria-selected="true" onclick="setFilter('all')" data-filter="all" class="filter-btn touch-target surface-pill-active px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">Alle (<span data-count="all">17</span>)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setFilter('flutter')" data-filter="flutter" class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">Flutter 💙 (<span data-count="flutter">8</span>)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setFilter('php')" data-filter="php" class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">PHP/Laravel 🐘 (<span data-count="php">6</span>)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setFilter('other')" data-filter="other" class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">Tools ⚙️ (<span data-count="other">3</span>)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setFilter('trash')" data-filter="trash" class="filter-btn touch-target surface-pill px-3.5 rounded-xl text-xs font-bold whitespace-nowrap">🗑️ Papierkorb (<span data-count="trash">0</span>)</button>
       </div>
     </div>
   </header>
@@ -537,14 +495,12 @@
   <!-- Full-Width Mobile Card Grid -->
   <main class="safe-x max-w-6xl mx-auto">
     <!-- Trash Banner (only shown in Papierkorb tab when non-empty) -->
-    <div id="trashBanner"
-      class="hidden mb-3.5 p-3.5 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-2.5">
+    <div id="trashBanner" class="hidden mb-3.5 p-3.5 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-2 min-w-0">
         <span aria-hidden="true" class="text-lg">🗑️</span>
         <span id="trashBannerText" class="text-xs sm:text-sm font-bold truncate">Projekte im Papierkorb</span>
       </div>
-      <button type="button" onclick="restoreAllFromTrash()"
-        class="touch-target px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0">
+      <button type="button" onclick="restoreAllFromTrash()" class="touch-target px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0">
         ♻️ Alle wiederherstellen
       </button>
     </div>
@@ -555,50 +511,35 @@
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden text-center py-12 px-4">
-      <div id="emptyStateIcon"
-        class="w-14 h-14 mx-auto mb-3 rounded-2xl surface-icon flex items-center justify-center text-2xl"
-        aria-hidden="true">🔍</div>
+      <div id="emptyStateIcon" class="w-14 h-14 mx-auto mb-3 rounded-2xl surface-icon flex items-center justify-center text-2xl" aria-hidden="true">🔍</div>
       <h2 id="emptyStateTitle" class="text-base font-bold mb-1">Keine Projekte gefunden</h2>
       <p id="emptyStateDesc" class="text-sm text-muted mb-4">Versuche einen anderen Suchbegriff oder Filter.</p>
-      <button type="button" id="emptyStateBtn" onclick="resetFilters()"
-        class="touch-target surface-pill-active px-5 rounded-xl text-sm font-bold">
+      <button type="button" id="emptyStateBtn" onclick="resetFilters()" class="touch-target surface-pill-active px-5 rounded-xl text-sm font-bold">
         Filter zurücksetzen
       </button>
     </div>
   </main>
 
   <!-- Native Detail Bottom Sheet (Mobile) / Modal (Tablet & Desktop) -->
-  <div id="detailModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle"
-    class="sheet-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none">
-    <div id="modalBox"
-      class="sheet-panel surface-sheet border-t sm:border w-full sm:max-w-xl rounded-t-[24px] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+  <div id="detailModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle" class="sheet-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none">
+    <div id="modalBox" class="sheet-panel surface-sheet border-t sm:border w-full sm:max-w-xl rounded-t-[24px] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
 
       <!-- Swipe-Down Drag Handle (Mobile) -->
-      <div id="detailDragHandle"
-        class="pt-2.5 pb-1 flex justify-center sm:hidden shrink-0 cursor-grab active:cursor-grabbing"
-        aria-hidden="true">
+      <div id="detailDragHandle" class="pt-2.5 pb-1 flex justify-center sm:hidden shrink-0 cursor-grab active:cursor-grabbing" aria-hidden="true">
         <div class="w-10 h-1.5 rounded-full bg-slate-400/40"></div>
       </div>
 
       <!-- Sticky Sheet Header -->
       <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-subtle shrink-0">
-        <button type="button" onclick="closeModal()"
-          class="touch-target inline-flex items-center gap-1.5 px-3 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold shrink-0"
-          aria-label="Zurück zur Übersicht">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
-          </svg>
+        <button type="button" onclick="closeModal()" class="touch-target inline-flex items-center gap-1.5 px-3 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold shrink-0" aria-label="Zurück zur Übersicht">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
           <span>Zurück</span>
         </button>
 
         <span class="text-xs font-bold text-muted truncate">Projektdetails</span>
 
-        <button type="button" onclick="closeModal()"
-          class="touch-target surface-pill inline-flex items-center justify-center rounded-xl shrink-0"
-          aria-label="Schließen">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <button type="button" onclick="closeModal()" class="touch-target surface-pill inline-flex items-center justify-center rounded-xl shrink-0" aria-label="Schließen">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
@@ -606,13 +547,10 @@
       <div id="modalScrollArea" class="sheet-scroll flex-1 overflow-y-auto px-4 py-4 sm:px-6 space-y-5">
         <!-- Project Title Row -->
         <div class="flex items-center gap-3">
-          <div id="modalIcon"
-            class="w-12 h-12 rounded-2xl surface-icon flex items-center justify-center text-2xl shrink-0"
-            aria-hidden="true">📁</div>
+          <div id="modalIcon" class="w-12 h-12 rounded-2xl surface-icon flex items-center justify-center text-2xl shrink-0" aria-hidden="true">📁</div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap mb-1">
-              <span id="modalLanguage"
-                class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">Dart</span>
+              <span id="modalLanguage" class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">Dart</span>
               <span id="modalCategory" class="px-2 py-0.5 rounded-md text-xs font-semibold surface-pill">FLUTTER</span>
             </div>
             <h2 id="modalTitle" class="text-lg sm:text-xl font-extrabold tracking-tight truncate">Repository Name</h2>
@@ -624,8 +562,7 @@
 
         <!-- Highlights -->
         <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold text-pink-600 dark:text-pink-400 mb-2.5">Highlights
-            &amp; Architektur</h3>
+          <h3 class="text-xs uppercase tracking-wider font-bold text-pink-600 dark:text-pink-400 mb-2.5">Highlights &amp; Architektur</h3>
           <ul id="modalHighlights" class="space-y-2 fluid-body text-secondary"></ul>
         </div>
 
@@ -636,43 +573,38 @@
         </div>
 
         <!-- Downloads & Quick Actions -->
-        <div id="modalDownloadSection"
-          class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-3">
+        <div id="modalDownloadSection" class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-3">
           <div class="flex items-center gap-2.5">
             <span class="text-xl" aria-hidden="true">📦</span>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <a id="modalReleasesHeadingLink" href="#" target="_blank" rel="noopener"
-                  class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 underline decoration-emerald-500/50 underline-offset-2 hover:decoration-emerald-400 transition-colors py-1">
+                <a id="modalReleasesHeadingLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 underline decoration-emerald-500/50 underline-offset-2 hover:decoration-emerald-400 transition-colors py-1">
                   <span>Downloads &amp; Releases</span>
                   <span aria-hidden="true" class="text-[11px]">↗</span>
                 </a>
-                <span id="modalReleaseVersion"
-                  class="hidden px-2 py-0.5 rounded-md text-[11px] font-bold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30"></span>
+                <span id="modalReleaseVersion" class="hidden px-2 py-0.5 rounded-md text-[11px] font-bold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30"></span>
               </div>
               <p class="text-xs text-secondary">App testen, APK installieren oder Code laden</p>
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <a id="modalWebBtn" href="#" target="_blank" rel="noopener"
-              class="hidden touch-target col-span-2 inline-flex items-center justify-center gap-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs">
+            <a id="modalWebBtn" href="#" target="_blank" rel="noopener" class="hidden touch-target col-span-2 inline-flex items-center justify-center gap-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs">
               <span>🌐 WebApp öffnen</span>
             </a>
-            <a id="modalLaunchBtn" href="#" onclick="triggerHaptic(); showToast('Starte lokale App…', '▶️');"
-              class="hidden touch-target col-span-2 inline-flex items-center justify-center gap-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs">
+            <a id="modalManualBtn" href="#" target="_blank" rel="noopener" class="hidden touch-target col-span-2 inline-flex items-center justify-center gap-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs">
+              <span>📖 Benutzerhandbuch öffnen</span>
+            </a>
+            <a id="modalLaunchBtn" href="#" onclick="triggerHaptic(); showToast('Starte lokale App…', '▶️');" class="hidden touch-target col-span-2 inline-flex items-center justify-center gap-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs">
               <span>▶️ Programm lokal starten</span>
             </a>
-            <a id="modalReleaseBtn" href="#" target="_blank" rel="noopener"
-              class="touch-target inline-flex items-center justify-center gap-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+            <a id="modalReleaseBtn" href="#" target="_blank" rel="noopener" class="touch-target inline-flex items-center justify-center gap-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
               <span>📥 Release (.apk)</span>
             </a>
-            <a id="modalZipBtn" href="#" target="_blank" rel="noopener"
-              class="touch-target surface-pill inline-flex items-center justify-center gap-1.5 px-3 rounded-xl font-bold text-xs">
+            <a id="modalZipBtn" href="#" target="_blank" rel="noopener" class="touch-target surface-pill inline-flex items-center justify-center gap-1.5 px-3 rounded-xl font-bold text-xs">
               <span>📦 Code (.zip)</span>
             </a>
-            <button type="button" id="modalQrBtn" onclick="openCurrentProjectQr()"
-              class="touch-target surface-pill col-span-2 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl font-bold text-xs">
+            <button type="button" id="modalQrBtn" onclick="openCurrentProjectQr()" class="touch-target surface-pill col-span-2 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl font-bold text-xs">
               <span>📲 Teilen / QR-Code</span>
             </button>
           </div>
@@ -681,21 +613,14 @@
 
       <!-- Sticky Thumb-Zone Footer (Always Above Safe Area / System Nav) -->
       <div class="sheet-footer px-4 pt-3 sm:px-6 border-t border-subtle flex items-center gap-2 shrink-0">
-        <button type="button" id="modalTrashBtn" onclick="toggleCurrentRepoTrash()"
-          class="touch-target surface-pill inline-flex items-center justify-center px-3 rounded-xl text-base shrink-0"
-          aria-label="In den Papierkorb" title="In den Papierkorb">
+        <button type="button" id="modalTrashBtn" onclick="toggleCurrentRepoTrash()" class="touch-target surface-pill inline-flex items-center justify-center px-3 rounded-xl text-base shrink-0" aria-label="In den Papierkorb" title="In den Papierkorb">
           🗑️
         </button>
-        <a id="modalBrowserLink" href="#" target="_blank" rel="noopener"
-          class="touch-target flex-1 inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-sm truncate">
-          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-          </svg>
+        <a id="modalBrowserLink" href="#" target="_blank" rel="noopener" class="touch-target flex-1 inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-sm truncate">
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           <span class="truncate">GitHub</span>
         </a>
-        <a id="modalLiveDemo" href="#" target="_blank" rel="noopener"
-          class="hidden touch-target flex-1 inline-flex items-center justify-center gap-1.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm truncate">
+        <a id="modalLiveDemo" href="#" target="_blank" rel="noopener" class="hidden touch-target flex-1 inline-flex items-center justify-center gap-1.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm truncate">
           <span class="truncate">🚀 Live Demo</span>
         </a>
       </div>
@@ -703,23 +628,16 @@
   </div>
 
   <!-- Native Share & QR Bottom Sheet -->
-  <div id="qrModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qrModalTitle"
-    class="sheet-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none">
-    <div id="qrModalBox"
-      class="sheet-panel surface-sheet border-t sm:border w-full sm:max-w-sm rounded-t-[24px] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-      <div id="qrDragHandle"
-        class="pt-2.5 pb-1 flex justify-center sm:hidden shrink-0 cursor-grab active:cursor-grabbing"
-        onclick="closeQrModal()" aria-hidden="true">
+  <div id="qrModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qrModalTitle" class="sheet-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none">
+    <div id="qrModalBox" class="sheet-panel surface-sheet border-t sm:border w-full sm:max-w-sm rounded-t-[24px] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <div id="qrDragHandle" class="pt-2.5 pb-1 flex justify-center sm:hidden shrink-0 cursor-grab active:cursor-grabbing" onclick="closeQrModal()" aria-hidden="true">
         <div class="w-10 h-1.5 rounded-full bg-slate-400/40"></div>
       </div>
 
       <div class="flex items-center justify-between px-4 py-2 border-b border-subtle">
         <span class="text-xs font-bold text-muted">Teilen &amp; QR-Code</span>
-        <button type="button" onclick="closeQrModal()"
-          class="touch-target surface-pill inline-flex items-center justify-center rounded-xl" aria-label="Schließen">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <button type="button" onclick="closeQrModal()" class="touch-target surface-pill inline-flex items-center justify-center rounded-xl" aria-label="Schließen">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
@@ -730,21 +648,17 @@
         </div>
 
         <div class="bg-white p-3 rounded-2xl inline-block border border-slate-200">
-          <img id="qrCodeImage" src="" alt="QR-Code" width="184" height="184" referrerpolicy="no-referrer"
-            class="w-44 h-44 block mx-auto object-contain" loading="lazy" />
+          <img id="qrCodeImage" src="" alt="QR-Code" width="184" height="184" referrerpolicy="no-referrer" class="w-44 h-44 block mx-auto object-contain" loading="lazy" />
         </div>
 
         <div class="flex items-center gap-2">
-          <input id="qrUrlInput" type="text" readonly aria-label="Link zum Kopieren"
-            class="surface-input flex-1 min-w-0 min-h-[44px] px-3 rounded-xl text-xs font-mono text-center select-all" />
-          <button type="button" onclick="copyQrUrl()"
-            class="touch-target px-4 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs shrink-0">
+          <input id="qrUrlInput" type="text" readonly aria-label="Link zum Kopieren" class="surface-input flex-1 min-w-0 min-h-[44px] px-3 rounded-xl text-xs font-mono text-center select-all" />
+          <button type="button" onclick="copyQrUrl()" class="touch-target px-4 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs shrink-0">
             Kopieren
           </button>
         </div>
 
-        <button type="button" id="nativeShareBtn" onclick="triggerNativeShare()"
-          class="hidden touch-target w-full rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">
+        <button type="button" id="nativeShareBtn" onclick="triggerNativeShare()" class="hidden touch-target w-full rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">
           📤 Direkt über Smartphone teilen
         </button>
       </div>
@@ -752,13 +666,9 @@
   </div>
 
   <!-- Background Color Palette Bottom Sheet -->
-  <div id="paletteModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="paletteModalTitle"
-    class="sheet-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none">
-    <div id="paletteModalBox"
-      class="sheet-panel surface-sheet border-t sm:border w-full sm:max-w-md rounded-t-[24px] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-      <div id="paletteDragHandle"
-        class="pt-2.5 pb-1 flex justify-center sm:hidden shrink-0 cursor-grab active:cursor-grabbing"
-        onclick="closePaletteModal()" aria-hidden="true">
+  <div id="paletteModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="paletteModalTitle" class="sheet-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none">
+    <div id="paletteModalBox" class="sheet-panel surface-sheet border-t sm:border w-full sm:max-w-md rounded-t-[24px] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <div id="paletteDragHandle" class="pt-2.5 pb-1 flex justify-center sm:hidden shrink-0 cursor-grab active:cursor-grabbing" onclick="closePaletteModal()" aria-hidden="true">
         <div class="w-10 h-1.5 rounded-full bg-slate-400/40"></div>
       </div>
 
@@ -767,11 +677,8 @@
           <span aria-hidden="true" class="text-base">🎨</span>
           <h3 id="paletteModalTitle" class="text-sm font-extrabold">Hintergrund-Farbpalette</h3>
         </div>
-        <button type="button" onclick="closePaletteModal()"
-          class="touch-target surface-pill inline-flex items-center justify-center rounded-xl" aria-label="Schließen">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <button type="button" onclick="closePaletteModal()" class="touch-target surface-pill inline-flex items-center justify-center rounded-xl" aria-label="Schließen">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
@@ -780,8 +687,7 @@
           <!-- Rendered via JS -->
         </div>
 
-        <button type="button" onclick="toggleTheme()"
-          class="touch-target surface-pill w-full rounded-xl text-xs font-bold inline-flex items-center justify-center gap-2">
+        <button type="button" onclick="toggleTheme()" class="touch-target surface-pill w-full rounded-xl text-xs font-bold inline-flex items-center justify-center gap-2">
           <span>🌓</span>
           <span>Zwischen Dunkel &amp; Hell wechseln</span>
         </button>
@@ -790,25 +696,26 @@
   </div>
 
   <!-- Toast Notification (with optional Undo button) -->
-  <div id="toastNotification" role="status" aria-live="polite"
-    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200 max-w-[92vw]">
-    <div
-      class="px-4 py-2 rounded-2xl bg-slate-900 text-white text-xs font-bold border border-white/15 shadow-xl flex items-center gap-2.5">
+  <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200 max-w-[92vw]">
+    <div class="px-4 py-2 rounded-2xl bg-slate-900 text-white text-xs font-bold border border-white/15 shadow-xl flex items-center gap-2.5">
       <span id="toastIcon" aria-hidden="true">✅</span>
       <span id="toastMessage" class="truncate">Kopiert!</span>
-      <button type="button" id="toastUndoBtn" onclick="undoLastTrash()"
-        class="hidden px-2.5 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-500 text-white text-xs font-extrabold shrink-0">
+      <button type="button" id="toastUndoBtn" onclick="undoLastTrash()" class="hidden px-2.5 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-500 text-white text-xs font-extrabold shrink-0">
         Rückgängig
       </button>
     </div>
   </div>
 
   <!-- Floating Back-to-Top Action Button (48x48px, Safe-Area Aware) -->
-  <button type="button" id="backToTopBtn" onclick="scrollToTop()"
+  <button
+    type="button"
+    id="backToTopBtn"
+    onclick="scrollToTop()"
     class="fab-btn fixed z-40 w-12 h-12 rounded-2xl bg-pink-600 hover:bg-pink-700 text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-3"
-    aria-label="Nach oben scrollen">
+    aria-label="Nach oben scrollen"
+  >
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" />
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
     </svg>
   </button>
 
@@ -1034,7 +941,9 @@
         ],
         tech: ["PHP 8.3", "Laravel 13", "Blade", "Tailwind CSS", "Vite", "SQLite / MySQL"],
         githubUrl: "https://github.com/roberthoferzuerich-alt/terminli",
-        liveUrl: "https://rhz.internet-box.ch:8446"
+        liveUrl: "https://rhz.internet-box.ch:8446",
+        liveLabel: "Live Test",
+        manualUrl: "https://rhz.internet-box.ch:8446/handbuch"
       },
       {
         id: "rezeptschatz",
@@ -1153,10 +1062,10 @@
 
     const colorPalettes = [
       { id: 'amethyst', name: 'Amethyst', desc: 'Violett & Pink', darkBg: '#0F0B17', lightBg: '#F8F7FA', accent: '#FF4D79' },
-      { id: 'ocean', name: 'Mitternacht', desc: 'Tiefblau & Eis', darkBg: '#071322', lightBg: '#EFF6FC', accent: '#0284C7' },
-      { id: 'emerald', name: 'Smaragd', desc: 'Wald & Mint', darkBg: '#061612', lightBg: '#EEFBF4', accent: '#059669' },
-      { id: 'sunset', name: 'Sonnenuntergang', desc: 'Bordeaux & Pfirsich', darkBg: '#1A0D12', lightBg: '#FFF5F2', accent: '#EA580C' },
-      { id: 'amber', name: 'Gold & Schiefer', desc: 'Warm & Creme', darkBg: '#15120B', lightBg: '#FCF9EE', accent: '#D97706' },
+      { id: 'ocean',    name: 'Mitternacht', desc: 'Tiefblau & Eis', darkBg: '#071322', lightBg: '#EFF6FC', accent: '#0284C7' },
+      { id: 'emerald',  name: 'Smaragd', desc: 'Wald & Mint', darkBg: '#061612', lightBg: '#EEFBF4', accent: '#059669' },
+      { id: 'sunset',   name: 'Sonnenuntergang', desc: 'Bordeaux & Pfirsich', darkBg: '#1A0D12', lightBg: '#FFF5F2', accent: '#EA580C' },
+      { id: 'amber',    name: 'Gold & Schiefer', desc: 'Warm & Creme', darkBg: '#15120B', lightBg: '#FCF9EE', accent: '#D97706' },
       { id: 'graphite', name: 'Graphit', desc: 'Minimal & Klar', darkBg: '#0B0D11', lightBg: '#F1F5F9', accent: '#4F46E5' }
     ];
 
@@ -1232,7 +1141,7 @@
 
     function triggerHaptic(ms = 8) {
       if (navigator.vibrate) {
-        try { navigator.vibrate(ms); } catch (_) { }
+        try { navigator.vibrate(ms); } catch (_) {}
       }
     }
 
@@ -1482,8 +1391,13 @@
                 </button>
               ` : `
                 ${repo.liveUrl ? `
-                  <a href="${escapeHtml(repo.liveUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-teal-600 text-white font-bold text-xs" aria-label="${safeName} WebApp öffnen">
-                    <span>🌐</span><span>App</span>
+                  <a href="${escapeHtml(repo.liveUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-teal-600 text-white font-bold text-xs" aria-label="${safeName} ${escapeHtml(repo.liveLabel || 'WebApp')} öffnen">
+                    <span>🌐</span><span>${escapeHtml(repo.liveLabel || 'App')}</span>
+                  </a>
+                ` : ''}
+                ${repo.manualUrl ? `
+                  <a href="${escapeHtml(repo.manualUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs" aria-label="${safeName} Benutzerhandbuch öffnen" title="Benutzerhandbuch">
+                    <span>📖</span><span>Handbuch</span>
                   </a>
                 ` : ''}
                 ${repo.directApkUrl ? `
@@ -1587,6 +1501,7 @@
         .join('');
 
       const webBtn = document.getElementById('modalWebBtn');
+      const manualBtn = document.getElementById('modalManualBtn');
       const launchBtn = document.getElementById('modalLaunchBtn');
       const releaseBtn = document.getElementById('modalReleaseBtn');
       const zipBtn = document.getElementById('modalZipBtn');
@@ -1614,6 +1529,15 @@
       if (repo.liveUrl) {
         webBtn.href = repo.liveUrl;
         liveBtn.href = repo.liveUrl;
+        webBtn.querySelector('span').textContent = `🌐 ${repo.liveLabel || 'WebApp'} öffnen`;
+        liveBtn.querySelector('span').textContent = `🚀 ${repo.liveLabel || 'Live Demo'}`;
+      }
+
+      if (manualBtn) {
+        manualBtn.classList.toggle('hidden', !repo.manualUrl);
+        if (repo.manualUrl) {
+          manualBtn.href = repo.manualUrl;
+        }
       }
 
       if (launchBtn) {
@@ -1749,7 +1673,7 @@
     function triggerNativeShare() {
       triggerHaptic(8);
       if (navigator.share) {
-        navigator.share({ title: activeShareTitle, url: activeShareUrl }).catch(() => { });
+        navigator.share({ title: activeShareTitle, url: activeShareUrl }).catch(() => {});
       }
     }
 
@@ -1823,7 +1747,7 @@
           }
         });
       }
-    } catch (_) { }
+    } catch (_) {}
 
     async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
       const controller = new AbortController();
@@ -1859,7 +1783,7 @@
         if (cached.ts && (Date.now() - cached.ts) < RELEASE_CACHE_TTL && cached.data) {
           return;
         }
-      } catch (_) { }
+      } catch (_) {}
 
       const targets = repositories.filter(r => r.directApkUrl || r.releasesUrl || r.releaseRepo);
       const updates = { ...releaseVersions };
@@ -1891,7 +1815,7 @@
       releaseVersions = updates;
       try {
         localStorage.setItem(RELEASE_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: releaseVersions }));
-      } catch (_) { }
+      } catch (_) {}
 
       if (changed) {
         renderRepositories();
@@ -1912,5 +1836,4 @@
     fetchLatestReleases();
   </script>
 </body>
-
 </html>
