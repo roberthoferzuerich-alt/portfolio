@@ -28,7 +28,7 @@
 * **[pi-demo](https://github.com/roberthoferzuerich-alt/pi-demo)** – Demo Laravel-Applikation zum Testen und Validieren der pi-deployer Pipeline.
 
 ### ⚙️ Java & Tools
-* **[java-stl-viewer](https://github.com/roberthoferzuerich-alt/java-stl-viewer)** – 3D-Viewer zur Betrachtung und Analyse von STL-Dateien (3D-Druck / CAD).
+* **[3D STL Viewer (Java)](https://github.com/roberthoferzuerich-alt/java-stl-viewer)** – Vollständig eigenständiger 3D STL-Viewer in reinem Java 17+ (Zero Dependencies, AWT/Swing) mit multithreaded 60-FPS Software-Rasterizer (Z-Buffer), binärer & ASCII STL-Unterstützung, Drag & Drop, Echtzeit-Volumen-/Oberflächen-Analyse und 3D-Druck-Werkzeugen. *(Vorkompilierte `STLViewer.jar` verfügbar)*
 * **[chatconnect-docs](https://github.com/roberthoferzuerich-alt/chatconnect-docs)** – Vollständige technische Spezifikation und Schnittstellendokumentation für ChatConnect.
 
 ---

@@ -1028,20 +1028,24 @@
       },
       {
         id: "java-stl-viewer",
-        name: "java-stl-viewer",
+        name: "3D STL Viewer (Java)",
         category: "other",
         icon: "🧊",
-        language: "Java",
+        language: "Java 17+",
         badgeColor: "bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30",
-        shortDesc: "3D-Viewer zur Betrachtung und Analyse von STL-Dateien (3D-Druck / CAD).",
-        fullDesc: "Desktop-Software in Java zur Visualisierung von 3D-Geometrien im STL-Format mit Rotation, Zoom und Schnittmodellierung.",
+        shortDesc: "Eigenständiger 3D STL-Viewer in reinem Java 17+ mit Multi-Thread Software-Rasterizer (60 FPS).",
+        fullDesc: "Leistungsstarker, vollständig eigenständiger 3D STL-Viewer in reinem Java 17+ (AWT/Swing) ohne native Grafikbibliotheken oder DLLs. Ein multithreaded Software-Rasterizer mit Z-Buffering liefert flüssige 60 FPS auf allen CPU-Kernen – inklusive Echtzeit-Modellanalyse, 3D-Druck-Werkzeugen und vorkompilierter JAR.",
         highlights: [
-          "Interaktives 3D-Rendering von Triangulierungs-Netzen",
-          "Drehen, Zoomen und Verschieben per Maus",
-          "Modellanalyse für 3D-Druck-Vorbereitungen"
+          "Reines Java 17+ (Zero Dependencies) – kein OpenGL, DirectX oder native DLLs nötig",
+          "Multi-Thread Software-3D-Rasterizer mit Z-Buffering für flüssige 60 FPS",
+          "Lädt binäre & ASCII STL-Dateien inkl. Drag & Drop und Beispiel-Modellen",
+          "Echtzeit-Analyse: Dreiecke, Vertices, Abmessungen (mm), Volumen (cm³) & Oberfläche (cm²)",
+          "3D-Druck-Tools: Druckbett-Ausrichtung (Z=0), Bounding-Box, Bodenraster, Achsen-Gizmo & Z-Höhenprofil",
+          "Präsentationsmodus (Turntable-Auto-Rotation), modernes Dark-UI & Screenshot-Export"
         ],
-        tech: ["Java", "OpenGL / Java3D", "CAD/STL Parser"],
-        githubUrl: "https://github.com/roberthoferzuerich-alt/java-stl-viewer"
+        tech: ["Java 17+", "Zero Dependencies", "AWT / Swing", "Multi-Thread Rasterizer", "Z-Buffer", "Binary & ASCII STL"],
+        githubUrl: "https://github.com/roberthoferzuerich-alt/java-stl-viewer",
+        directJarUrl: "https://github.com/roberthoferzuerich-alt/java-stl-viewer/raw/main/STLViewer.jar"
       }
     ];
 
@@ -1352,6 +1356,7 @@
                   ${relBadgeHtml}
                   ${repo.liveUrl ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">Live 🚀</span>' : ''}
                   ${repo.directApkUrl ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">APK 📥</span>' : ''}
+                  ${repo.directJarUrl ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">JAR 📥</span>' : ''}
                 </div>
               </div>
               ${trashBtnHtml}
@@ -1382,6 +1387,11 @@
                 ${repo.directApkUrl ? `
                   <a href="${escapeHtml(repo.directApkUrl)}" download rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs" aria-label="${safeName} APK herunterladen">
                     <span>📥</span><span>APK</span>
+                  </a>
+                ` : ''}
+                ${repo.directJarUrl ? `
+                  <a href="${escapeHtml(repo.directJarUrl)}" download rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target inline-flex items-center justify-center gap-1 px-3 rounded-xl bg-amber-600 text-white font-bold text-xs" aria-label="${safeName} JAR herunterladen">
+                    <span>📥</span><span>JAR</span>
                   </a>
                 ` : ''}
                 <a href="${escapeHtml(repo.githubUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation(); triggerHaptic();" class="touch-target surface-pill inline-flex items-center justify-center rounded-xl text-sm font-bold" aria-label="${safeName} auf GitHub öffnen" title="GitHub">
@@ -1504,6 +1514,12 @@
         releaseBtn.innerHTML = '<span>📥 Release (.apk)</span>';
         releaseBtn.classList.remove('hidden');
         zipBtn.classList.remove('col-span-2');
+      } else if (repo.directJarUrl) {
+        releaseBtn.href = repo.directJarUrl;
+        releaseBtn.setAttribute('download', 'STLViewer.jar');
+        releaseBtn.innerHTML = '<span>📥 Download (.jar)</span>';
+        releaseBtn.classList.remove('hidden');
+        zipBtn.classList.remove('col-span-2');
       } else if (repo.category === 'flutter') {
         releaseBtn.href = `https://github.com/roberthoferzuerich-alt/${repo.id}/releases`;
         releaseBtn.removeAttribute('download');
@@ -1594,10 +1610,12 @@
 
     function openCurrentProjectQr() {
       if (!currentModalRepo) return;
-      const url = currentModalRepo.directApkUrl || currentModalRepo.liveUrl || `https://github.com/roberthoferzuerich-alt/${currentModalRepo.releaseRepo || currentModalRepo.id}/releases`;
+      const url = currentModalRepo.directApkUrl || currentModalRepo.directJarUrl || currentModalRepo.liveUrl || `https://github.com/roberthoferzuerich-alt/${currentModalRepo.releaseRepo || currentModalRepo.id}/releases`;
       const sub = currentModalRepo.directApkUrl
         ? 'QR-Code für den direkten Android APK-Download:'
-        : (currentModalRepo.liveUrl ? 'QR-Code für die Live WebApp:' : 'QR-Code für die Projekt-Releases:');
+        : (currentModalRepo.directJarUrl
+          ? 'QR-Code für den direkten Java JAR-Download:'
+          : (currentModalRepo.liveUrl ? 'QR-Code für die Live WebApp:' : 'QR-Code für die Projekt-Releases:'));
       openQrModal('project', url, `${currentModalRepo.name} 📲`, sub);
     }
 
