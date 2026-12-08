@@ -450,7 +450,7 @@
         Portfolio Showcase 🚀
       </h1>
       <p class="fluid-subtitle text-secondary">
-        17 Projekte aus Flutter, Laravel &amp; Developer-Tools – direkt testen oder herunterladen.
+        <span id="activeProjectCount">17</span> <span id="activeProjectLabel">Projekte</span> aus Flutter, Laravel &amp; Developer-Tools – direkt testen oder herunterladen.
       </p>
     </div>
 
@@ -1236,6 +1236,10 @@
         const el = document.querySelector(`[data-count="${key}"]`);
         if (el) el.textContent = String(val);
       });
+      const heroCount = document.getElementById('activeProjectCount');
+      const heroLabel = document.getElementById('activeProjectLabel');
+      if (heroCount) heroCount.textContent = String(counts.all);
+      if (heroLabel) heroLabel.textContent = counts.all === 1 ? 'Projekt' : 'Projekte';
     }
 
     function moveToTrash(repoId) {
@@ -1622,9 +1626,10 @@
 
     function handleShareOrQr() {
       triggerHaptic(10);
+      const activeCount = repositories.filter(r => !isTrashed(r.id)).length;
       const data = {
         title: 'Robert Hofer – Portfolio Showcase 🚀🇨🇭',
-        text: 'Entdecke 17 Flutter-, Laravel- & Tool-Projekte von Robert Hofer (Zürich)!',
+        text: `Entdecke ${activeCount} Flutter-, Laravel- & Tool-Projekte von Robert Hofer (Zürich)!`,
         url: 'https://roberthoferzuerich-alt.github.io/portfolio/'
       };
       if (navigator.share) {
